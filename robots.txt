@@ -1,2 +1,13 @@
+# Link-preview bots may read pages to build share cards. Search engines stay out (pages also send noindex).
+User-agent: Twitterbot
+User-agent: LinkedInBot
+User-agent: facebookexternalhit
+User-agent: Slackbot
+User-agent: Slackbot-LinkExpanding
+User-agent: Discordbot
+User-agent: WhatsApp
+User-agent: TelegramBot
+Allow: /
+
 User-agent: *
 Disallow: /
