@@ -43,15 +43,16 @@ footer.ft{border-top:1px solid var(--l);margin-top:96px;padding:28px 40px;displa
 footer.ft div{display:flex;gap:22px}
 .note{font-size:12.5px;color:var(--i3);line-height:1.6}
 .note a{text-decoration:underline;text-underline-offset:2px}
+.mb{all:unset;display:none;width:42px;height:42px;border:1px solid #2E333A;border-radius:8px;place-items:center;cursor:pointer}
 @media(max-width:1099px){nav.nl{display:none}.wrap,header.top{padding:0 28px}}
-@media(max-width:599px){.wrap,header.top{padding:0 18px}.hr .si{display:none}footer.ft{flex-direction:column;gap:14px;padding:24px 18px}}
+@media(max-width:599px){.wrap,header.top{padding:0 18px}.hr .rq{display:none}.mb{display:grid}footer.ft{flex-direction:column;gap:14px;padding:24px 18px}}
 """
 HEAD = lambda title: f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>{title} · Solvaran</title><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="billing.css"></head><body>"""
 TOP = f"""<header class="top"><a class="brand" href="#">{MARK.format(s=26)}Solvaran</a>
 <nav class="nl"><a>Product</a><a>Solutions</a><a>Developers</a><a>Resources</a><a>Cloud</a><a style="color:#F5F5F0">Pricing</a></nav>
-<div class="hr"><a class="si">Sign in</a><a class="bp sm" href="pricing.html">Get started</a></div></header>"""
+<div class="hr"><a class="si">Sign in</a><a class="bp sm rq" href="#">Request access</a><button class="mb" type="button" aria-label="Open menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="#F5F5F0" stroke-width="1.8" stroke-linecap="round"/></svg></button></div></header>"""
 CTOP = f"""<header class="top"><a class="brand" href="pricing.html">{MARK.format(s=26)}Solvaran</a>
 <div class="hr"><span class="lab" style="letter-spacing:.14em">Secure checkout</span></div></header>"""
 FOOT = """<footer class="ft"><span>Solvaran</span><div><a>Privacy</a><a>Terms</a><a>Refund policy</a><a>Security</a></div></footer></body></html>"""

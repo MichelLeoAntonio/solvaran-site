@@ -32,5 +32,6 @@ footer.ft{border-top:1px solid var(--l);margin-top:96px;padding:28px 40px;displa
 footer.ft div{display:flex;gap:22px}
 .note{font-size:12.5px;color:var(--i3);line-height:1.6}
 .note a{text-decoration:underline;text-underline-offset:2px}
+.mb{all:unset;display:none;width:42px;height:42px;border:1px solid #2E333A;border-radius:8px;place-items:center;cursor:pointer}
 @media(max-width:1099px){nav.nl{display:none}.wrap,header.top{padding:0 28px}}
-@media(max-width:599px){.wrap,header.top{padding:0 18px}.hr .si{display:none}footer.ft{flex-direction:column;gap:14px;padding:24px 18px}}
+@media(max-width:599px){.wrap,header.top{padding:0 18px}.hr .rq{display:none}.mb{display:grid}footer.ft{flex-direction:column;gap:14px;padding:24px 18px}}

@@ -27,7 +27,7 @@
  "community": {
   "id": "community",
   "name": "Community",
-  "label": "OPEN SOURCE / SELF-HOSTED",
+  "label": "Open source, self-hosted",
   "headline": "Full control. Your infrastructure.",
   "price": 0,
   "description": "Run Solvaran on your own infrastructure with the deterministic outcome engine, developer tooling and local evidence verification.",
