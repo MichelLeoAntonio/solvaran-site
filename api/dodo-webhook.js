@@ -83,11 +83,20 @@ async function welcome(sub, eventId) {
     reference: sub.subscription_id || "",
     recipient_email: email,
   };
+  const text = [
+    `You're on ${vars.plan_name}. Thanks for subscribing.`, "",
+    `Your Solvaran ${vars.plan_name} subscription is active. Solvaran Cloud is in early access, so we set up each workspace together with you. We'll email you to get yours ready.`, "",
+    `Plan: ${vars.plan_name} (${vars.billing_cycle})`, `Started: ${vars.started_at}`, `Next renewal: ${vars.renews_at}`, `Reference: ${vars.reference}`, "",
+    "In the meantime, the docs show how Solvaran checks that a business outcome actually completed, and how to connect your first system:",
+    "https://docs.solvaran.com/", "",
+    "Dodo Payments, our merchant of record, emails your receipt and invoice separately. Questions about your plan? Just reply to this email.", "",
+    "Solvaran", "https://solvaran.com/",
+  ].join("\n");
   const fill = (s) => s.replace(/\{\{\s*([a-z_]+)\s*\}\}/g, (_, k) => esc(vars[k] == null ? "" : vars[k]));
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { "Authorization": "Bearer " + process.env.RESEND_API_KEY, "Content-Type": "application/json", "Idempotency-Key": "dodo-" + eventId },
-    body: JSON.stringify({ from: FROM, to: [email], reply_to: REPLY_TO, subject: fill(W.subject).replace(/&amp;/g, "&"), html: fill(W.html),
+    body: JSON.stringify({ from: FROM, to: [email], reply_to: REPLY_TO, subject: fill(W.subject).replace(/&amp;/g, "&"), html: fill(W.html), text,
       tags: [{ name: "type", value: "subscription_started" }] }),
   });
   if (!r.ok) throw new Error("resend " + r.status + " " + (await r.text()).slice(0, 200));
