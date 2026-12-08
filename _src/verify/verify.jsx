@@ -154,7 +154,7 @@ const FOOT = [
   ['Product', [['Post-Fix Verification', '/post-fix-verification/'], ['Outcome Contracts', '/contracts/'], ['Verified Recovery', '/recovery/'], ['Historical Impact', '/impact/'], ['Outcome Graph', '/graph/'], ['Assurance', '/assurance/']]],
   ['Solutions', [['AI credits', '/solutions/'], ['Subscriptions', '/solutions/'], ['Digital fulfilment', '/solutions/'], ['Agent execution', '/solutions/']]],
   ['Developers', [['Documentation', 'https://docs.solvaran.com/'], ['CLI', '/developers/'], ['TypeScript SDK', '/developers/'], ['MCP tools', '/developers/'], ['Packs', '/contracts/']]],
-  ['Company', [['About', '#'], ['Changelog', '#'], ['Product principles', '#'], ['Careers', '#'], ['Contact', '/contact/']]],
+  ['Company', [['About', '/about/'], ['Changelog', '#'], ['Verification Center', '/verify/'], ['Product principles', '#'], ['Careers', '#'], ['Contact', '/contact/']]],
   ['Legal', [['Privacy', '/privacy/'], ['Terms', '/terms/'], ['Responsible disclosure', '/disclosure/']]],
 ];
 function initialRef() {
@@ -320,7 +320,7 @@ function VerifyCenter() {
               ))}
             </nav>
           </div>
-          <div className="fbar2"><span>© 2026 Solvaran</span><i /><span>Private alpha</span><i /><span>The achievement registry is not live yet</span><span className="fr">Time is explicit. Unknown is an answer.</span></div>
+          <div className="fbar2"><span>© 2026 Solvaran</span><span className="fr">Time is explicit. Unknown is an answer.</span></div>
         </div></div>
       </footer>
     </div>
