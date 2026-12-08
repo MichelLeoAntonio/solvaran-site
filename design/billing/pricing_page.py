@@ -208,6 +208,55 @@ def site_hero(href_start, plans):
     js = """<script>(function(){function fit(){document.querySelectorAll('.hv').forEach(function(h){var b=+h.dataset.base,s=h.firstElementChild;var z=Math.min(innerWidth/b,b==1440?1:9);s.style.zoom=z})}fit();addEventListener('resize',fit)})();</script>"""
     return style.replace("MLIFT", str(MOBILE_LIFT)) + "".join(out) + js
 
+MENU_LINKS = [("Product", "/post-fix-verification/"), ("Solutions", "/solutions/"), ("Developers", "/developers/"), ("Docs", "https://docs.solvaran.com/"), ("Pricing", "/pricing/")]
+
+def site_menu(mark, current="Pricing"):
+    """Phone and tablet menu: a quiet full-screen panel. Five destinations, two actions, the dot horizon."""
+    arrow = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    links = "".join(
+        f'<li style="--i:{i}"><a href="{h}"{" aria-current=page" if n == current else ""}><span>{n}</span>{arrow}</a></li>'
+        for i, (n, h) in enumerate(MENU_LINKS))
+    return f"""<div class="mn" id="site-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+<div class="mn-top"><a class="mn-brand" href="/">{mark.format(s=22)}<span>Solvaran</span></a>
+<button class="mn-x" type="button" aria-label="Close menu"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
+<nav class="mn-nav" aria-label="Main"><ul>{links}</ul></nav>
+<div class="mn-foot" style="--i:6"><a class="mn-b mn-s" href="#signin">Sign in</a><a class="mn-b mn-p" href="/contact/">Request access</a></div>
+<div class="mn-hz" aria-hidden="true"></div></div>
+<style>
+.mn{{position:fixed;inset:0;z-index:100;background:#0B0B0D;display:flex;flex-direction:column;font-family:'Hanken Grotesk',system-ui,sans-serif;color:#F5F5F0;overflow:hidden;opacity:0;transition:opacity .28s ease}}
+.mn[hidden]{{display:none}}.mn.on{{opacity:1}}
+.mn-top{{height:60px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 20px}}
+.mn-brand{{display:flex;align-items:center;gap:10px;color:#F5F5F0;text-decoration:none;font-size:17px;font-weight:600;letter-spacing:-.02em}}
+.mn-x{{all:unset;box-sizing:border-box;width:40px;height:40px;border:1px solid #2A2F36;border-radius:6px;display:grid;place-items:center;color:#F5F5F0;cursor:pointer}}
+.mn-x:focus-visible,.mn a:focus-visible{{outline:2px solid #FF8A4C;outline-offset:2px}}
+.mn-nav{{padding:36px 24px 0}}.mn-nav ul{{list-style:none;margin:0;padding:0}}
+.mn-nav li{{border-bottom:1px solid rgba(255,255,255,.07)}}
+.mn-nav a{{display:flex;align-items:center;justify-content:space-between;padding:17px 2px;color:#F5F5F0;text-decoration:none;font-size:30px;font-weight:500;letter-spacing:-.03em;line-height:1.1}}
+.mn-nav a svg{{color:#4A4F57;transition:color .2s,transform .2s}}.mn-nav a:hover svg{{color:#F5F5F0;transform:translateX(3px)}}
+.mn-nav a[aria-current] span{{display:inline-flex;align-items:center;gap:14px}}
+.mn-nav a[aria-current] span:before{{content:"";width:12px;height:9px;background:#FF5500;transform:skewX(-28deg)}}
+.mn-nav a:not([aria-current]){{color:#B4B4AC}}.mn-nav a:not([aria-current]):hover{{color:#F5F5F0}}
+.mn-foot{{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:32px 24px 0}}
+.mn-b{{display:flex;align-items:center;justify-content:center;height:48px;border-radius:6px;font-size:15px;text-decoration:none}}
+.mn-s{{border:1px solid #3A4048;color:#F5F5F0;font-weight:500}}.mn-p{{background:#FF5500;color:#0B0B0D;font-weight:600}}
+.mn-hz{{flex:1;min-height:120px;margin-top:24px;background:url(horizon-m@2x.png) center bottom/780px 150px no-repeat;-webkit-mask:linear-gradient(transparent,#000 60%);mask:linear-gradient(transparent,#000 60%)}}
+.mn-nav li,.mn-foot{{opacity:0;transform:translateY(14px);transition:opacity .5s cubic-bezier(.2,.7,.2,1),transform .5s cubic-bezier(.2,.7,.2,1);transition-delay:calc(60ms + var(--i) * 45ms)}}
+.mn-hz{{opacity:0;transform:translateY(24px);transition:opacity .9s ease .25s,transform 1.1s cubic-bezier(.16,.8,.2,1) .2s}}
+.mn.on .mn-nav li,.mn.on .mn-foot,.mn.on .mn-hz{{opacity:1;transform:none}}
+@media(min-width:600px){{.mn-top{{height:68px;padding:0 28px}}.mn-nav,.mn-foot{{width:100%;max-width:560px;margin:0 auto;padding-left:0;padding-right:0}}.mn-nav{{padding-top:72px}}.mn-nav a{{font-size:40px;padding:20px 2px}}
+ .mn-hz{{background-image:url(horizon@2x.png);background-size:1440px 240px}}}}
+@media(min-width:1100px){{.mn{{display:none!important}}}}
+@media(prefers-reduced-motion:reduce){{.mn,.mn *{{transition:none!important}}}}
+html.mn-lock,html.mn-lock body{{overflow:hidden!important}}
+</style>
+<script>(function(){{var m=document.getElementById('site-menu'),last=null,x=m.querySelector('.mn-x');
+function open(b){{last=b;m.hidden=false;document.documentElement.classList.add('mn-lock');document.querySelectorAll('[aria-label="Open menu"]').forEach(function(e){{e.setAttribute('aria-expanded','true')}});requestAnimationFrame(function(){{requestAnimationFrame(function(){{m.classList.add('on')}})}});x.focus()}}
+function close(){{m.classList.remove('on');document.documentElement.classList.remove('mn-lock');document.querySelectorAll('[aria-label="Open menu"]').forEach(function(e){{e.setAttribute('aria-expanded','false')}});setTimeout(function(){{m.hidden=true}},280);if(last)last.focus()}}
+document.querySelectorAll('[aria-label="Open menu"]').forEach(function(b){{b.setAttribute('aria-controls','site-menu');b.addEventListener('click',function(){{open(b)}})}});
+x.onclick=close;m.querySelectorAll('a').forEach(function(a){{a.addEventListener('click',close)}});
+document.addEventListener('keydown',function(e){{if(m.hidden)return;if(e.key==='Escape')close();if(e.key==='Tab'){{var f=m.querySelectorAll('a,button'),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){{e.preventDefault();z.focus()}}else if(!e.shiftKey&&document.activeElement===z){{e.preventDefault();a.focus()}}}}}});
+addEventListener('resize',function(){{if(!m.hidden&&innerWidth>=1100)close()}})}})();</script>"""
+
 def render(g):
     HEAD, TOP, MARK, TICK, PLUS, EB, BIGFOOT, OUT = (g[k] for k in ("HEAD","TOP","MARK","TICK","PLUS","EB","BIGFOOT","OUT"))
     C, P, E = CAT["community"], CAT["plans"], CAT["enterprise"]
@@ -260,7 +309,7 @@ def render(g):
     I = CAT["intelligence"]
     faq = "".join(f'<details{" open" if i == 0 else ""}><summary>{H.escape(x["q"])}{PLUS}</summary><p>{H.escape(x["a"])}</p></details>' for i, x in enumerate(CAT["faq"]))
 
-    body = HEAD("Pricing") + "<style>" + CSS + "</style>" + site_hero(C['cta']['href'], P) + f"""
+    body = HEAD("Pricing") + "<style>" + CSS + "</style>" + site_hero(C['cta']['href'], P) + site_menu(MARK) + f"""
 <main class="wrap">
 <section class="ph-plans">
 <div class="tg"><p class="tgl">Prices in US dollars. Tax is added at checkout.</p><div class="seg" id="bill" role="group" aria-label="Billing interval"><button type="button" aria-pressed="true" data-v="m">Monthly</button><button type="button" aria-pressed="false" data-v="y">Yearly <small>2 months free</small></button></div></div>
