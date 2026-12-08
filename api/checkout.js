@@ -17,6 +17,7 @@ async function createSession(plan, interval, productId) {
     cancel_url: `${site}/pricing/`,
     metadata: { plan, interval, source: "solvaran.com/pricing" },
     customization: THEME,
+    feature_flags: { redirect_immediately: true },  // skip Dodo's own success screen, go straight to ours
   };
   let r = await dodo("/checkouts", { method: "POST", body: JSON.stringify(payload) });
   let themed = true;
