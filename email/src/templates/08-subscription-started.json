@@ -1,0 +1,14 @@
+{
+  "subject": "Your {{plan_name}} plan is active",
+  "preheader": "Thanks for subscribing to Solvaran {{plan_name}}. Your receipt comes separately from Dodo Payments.",
+  "eyebrow": "Plan active",
+  "blocks": [
+    { "type": "heading", "line1": "You're on {{plan_name}}.", "line2": "Thanks for subscribing." },
+    { "type": "para", "text": "Your <strong>Solvaran {{plan_name}}</strong> subscription is active. Solvaran Cloud is in early access, so we set up each workspace together with you. We'll email you to get yours ready." },
+    { "type": "details", "rows": [["Plan", "{{plan_name}} &middot; {{billing_cycle}}"], ["Started", "{{started_at}}"], ["Next renewal", "{{renews_at}}"], ["Reference", "<span class=\"sv-mono\">{{reference}}</span>"]] },
+    { "type": "para", "text": "In the meantime, the docs show how Solvaran checks that a business outcome actually completed, and how to connect your first system." },
+    { "type": "button", "label": "Read the docs", "href": "https://docs.solvaran.com/" },
+    { "type": "small", "text": "Dodo Payments, our merchant of record, emails your receipt and invoice separately. Questions about your plan? Just reply to this email." }
+  ],
+  "footer_reason": "You&rsquo;re receiving this because {{recipient_email}} subscribed to a Solvaran plan."
+}
