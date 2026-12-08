@@ -145,7 +145,7 @@ if __name__ == "__main__":
         for sec in re.split(r'(?=<h[23] id=")', body):
             hm = re.match(r'<h[23] id="([^"]+)"><a [^>]*>(.*?)</a>', sec)
             sec2 = re.sub(r'<span class="cl">.*?</span><button[^>]*>.*?</button>', " ", sec)
-            text = re.sub(r"\s+([.,:;)])", r"\1", re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", sec2)))).strip()
+            text = re.sub(r"\s+([,;)]|[.:](?=\s|$))", r"\1", re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", sec2)))).strip()
             head = html.unescape(re.sub(r"<[^>]+>", "", hm.group(2))) if hm else ""
             if hm: text = text[len(head):].strip()
             path = ("" if m["slug"] == "index" else m["slug"] + "/") + ("#" + hm.group(1) if hm else "")
