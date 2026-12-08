@@ -2,42 +2,84 @@
  "git": {
   "deploymentEnabled": false
  },
- "cleanUrls": false,
- "trailingSlash": true,
- "headers": [
+ "routes": [
   {
-   "source": "/(.*)",
-   "headers": [
-    {
-     "key": "X-Robots-Tag",
-     "value": "noindex, nofollow"
-    }
-   ]
-  }
- ],
- "redirects": [
+   "src": "/(.*)",
+   "headers": {
+    "X-Robots-Tag": "noindex, nofollow"
+   },
+   "continue": true
+  },
   {
-   "source": "/_docs/:path*",
+   "src": "^/_docs(?:/(.*))?$",
    "has": [
     {
      "type": "host",
-     "value": "solvaran.com"
+     "value": "^(www\\.)?solvaran\\.com$"
     }
    ],
-   "destination": "https://docs.solvaran.com/:path*",
-   "permanent": false
-  }
- ],
- "rewrites": [
+   "status": 307,
+   "headers": {
+    "Location": "https://docs.solvaran.com/$1"
+   }
+  },
   {
-   "source": "/:path*",
+   "src": "^/((?:[^/]+/)*[^/.]+)$",
    "has": [
     {
      "type": "host",
-     "value": "docs.solvaran.com"
+     "value": "^(docs\\.solvaran\\.com|solvaran-site-git-docs-site-solvaran\\.vercel\\.app)$"
     }
    ],
-   "destination": "/_docs/:path*"
+   "status": 308,
+   "headers": {
+    "Location": "/$1/"
+   }
+  },
+  {
+   "src": "^/$",
+   "has": [
+    {
+     "type": "host",
+     "value": "^(docs\\.solvaran\\.com|solvaran-site-git-docs-site-solvaran\\.vercel\\.app)$"
+    }
+   ],
+   "dest": "/_docs/index.html"
+  },
+  {
+   "src": "^/(.+)/$",
+   "has": [
+    {
+     "type": "host",
+     "value": "^(docs\\.solvaran\\.com|solvaran-site-git-docs-site-solvaran\\.vercel\\.app)$"
+    }
+   ],
+   "dest": "/_docs/$1/index.html"
+  },
+  {
+   "src": "^/(.+)$",
+   "has": [
+    {
+     "type": "host",
+     "value": "^(docs\\.solvaran\\.com|solvaran-site-git-docs-site-solvaran\\.vercel\\.app)$"
+    }
+   ],
+   "dest": "/_docs/$1"
+  },
+  {
+   "src": "^/((?:[^/]+/)*[^/.]+)$",
+   "status": 308,
+   "headers": {
+    "Location": "/$1/"
+   }
+  },
+  {
+   "handle": "filesystem"
+  },
+  {
+   "src": "/(.*)",
+   "status": 404,
+   "dest": "/404.html"
   }
  ]
 }
