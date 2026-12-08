@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Post-Fix Verification · Solvaran Docs</title><meta name="description" content="After a fix, verify which affected business outcomes actually recovered."><meta name="theme-color" content="#0B0B0D">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="../docs.css"></head><body>
+<header class="top"><a class="brand" href="../"><svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><path fill="#FF5500" d="M21 3 H60 L52 18 H31 L28 24 H47 L28 61 H4 L12 46 H33 L36 40 H17 Z"/></svg>Solvaran<em>Docs</em></a>
+<div class="tr"><a class="hide" href="https://solvaran.com/">solvaran.com</a><a class="hide" href="https://solvaran.com/contact/">Contact</a><button class="menu" type="button" aria-expanded="false" aria-controls="side">Menu</button></div></header>
+<div class="lay"><nav class="side" id="side" aria-label="Documentation"><h4>Start</h4><a href="../">Overview</a><a href="../quickstart/">Quickstart</a><a href="../installation/">Installation</a><h4>Run Solvaran</h4><a href="../community/">Community</a><a href="../cloud/">Cloud<i title=Planned></i></a><h4>Learn</h4><a href="../concepts/">Concepts</a><h4>Capabilities</h4><a href="../outcome-contracts/">Outcome Contracts</a><a href="../discovery/">Discovery</a><a href="../post-fix-verification/" aria-current=page>Post-Fix Verification</a><a href="../historical-impact/">Historical Impact</a><a href="../recovery/">Recovery</a><a href="../preflight/">Preflight<i title=Planned></i></a><a href="../agents/">Agents<i title=Planned></i></a><a href="../evidence/">Evidence</a><h4>Build</h4><a href="../integrations/">Integrations</a><a href="../cli/">CLI</a><a href="../sdk/">SDK</a><a href="../mcp/">MCP</a><h4>Operate</h4><a href="../security/">Security</a><a href="../self-hosting/">Self-hosting</a><a href="../changelog/">Changelog</a></nav>
+<main><div class="band" aria-hidden="true"></div><span class="st s-ok"><i></i>Pre-release build</span>
+<h1>Post-Fix Verification</h1><p class="lede">After a fix, verify which affected business outcomes actually recovered.</p>
+<article><p>A deployed fix shows that the code changed. It does not show that the customers who were affected got what they paid for. Post-Fix Verification records an incident baseline, then checks current evidence against it.</p>
+<h2 id="walkthrough"><a href="#walkthrough">Walkthrough</a></h2>
+<div class="code"><span class="cl">sh</span><button class="cp" type="button" aria-label="Copy code">Copy</button><pre><code>P=&quot;--project ./shop&quot;
+npx solvaran incident open --pack digital-fulfilment@1.1.0 --definitions payment-to-fulfilment \
+  --from 2025-03-01T08:00:00Z --to 2025-03-01T12:00:00Z --as-of 2025-03-01T13:00:00Z --fixed-at 2025-03-01T12:30:00Z $P
+npx solvaran incident show &lt;incident-id&gt; $P
+npx solvaran incident preview &lt;incident-id&gt; $P
+# import the re-delivered evidence and coverage, then:
+npx solvaran incident verify &lt;incident-id&gt; --as-of 2025-03-01T16:00:00Z $P
+npx solvaran incident affected &lt;incident-id&gt; --transition resolved_after_baseline $P</code></pre></div>
+<h2 id="rules"><a href="#rules">Rules</a></h2>
+<ul><li>The fix time is an operator label. It never changes a category.</li><li>An item counts as verified only when a completion first observed after the baseline cutoff resolves it.</li><li><code>UNKNOWN</code> items stay indeterminate, with a fixed next action.</li><li>Exposure is reported per currency.</li></ul>
+<p>Run <code>pnpm demo:phase10b</code> in a checkout for a complete synthetic journey.</p></article><nav class="pn" aria-label="Previous and next"><a href="../discovery/"><small>Previous</small><b>Discovery</b></a><a class="n" href="../historical-impact/"><small>Next</small><b>Historical Impact</b></a></nav></main>
+<aside class="toc" aria-label="On this page"><h4>On this page</h4><a href="#walkthrough">Walkthrough</a><a href="#rules">Rules</a></aside></div>
+<footer><span>&copy; 2026 Solvaran · Pre-release documentation</span><span>Time is explicit. Unknown is an answer.</span></footer>
+<script>document.querySelectorAll('.cp').forEach(function(b){b.onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(b.parentNode.querySelector('code').innerText).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400)})}});
+var m=document.querySelector('.menu'),s=document.getElementById('side');m.onclick=function(){var o=s.classList.toggle('open');m.setAttribute('aria-expanded',o)};</script>
+</body></html>

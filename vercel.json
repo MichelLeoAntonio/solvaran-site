@@ -14,5 +14,30 @@
     }
    ]
   }
+ ],
+ "redirects": [
+  {
+   "source": "/_docs/:path*",
+   "has": [
+    {
+     "type": "host",
+     "value": "solvaran.com"
+    }
+   ],
+   "destination": "https://docs.solvaran.com/:path*",
+   "permanent": false
+  }
+ ],
+ "rewrites": [
+  {
+   "source": "/:path*",
+   "has": [
+    {
+     "type": "host",
+     "value": "docs.solvaran.com"
+    }
+   ],
+   "destination": "/_docs/:path*"
+  }
  ]
 }

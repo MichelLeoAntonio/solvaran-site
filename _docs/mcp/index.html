@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>MCP server · Solvaran Docs</title><meta name="description" content="A local, read-only MCP server so agents can read outcomes and evidence."><meta name="theme-color" content="#0B0B0D">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="../docs.css"></head><body>
+<header class="top"><a class="brand" href="../"><svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><path fill="#FF5500" d="M21 3 H60 L52 18 H31 L28 24 H47 L28 61 H4 L12 46 H33 L36 40 H17 Z"/></svg>Solvaran<em>Docs</em></a>
+<div class="tr"><a class="hide" href="https://solvaran.com/">solvaran.com</a><a class="hide" href="https://solvaran.com/contact/">Contact</a><button class="menu" type="button" aria-expanded="false" aria-controls="side">Menu</button></div></header>
+<div class="lay"><nav class="side" id="side" aria-label="Documentation"><h4>Start</h4><a href="../">Overview</a><a href="../quickstart/">Quickstart</a><a href="../installation/">Installation</a><h4>Run Solvaran</h4><a href="../community/">Community</a><a href="../cloud/">Cloud<i title=Planned></i></a><h4>Learn</h4><a href="../concepts/">Concepts</a><h4>Capabilities</h4><a href="../outcome-contracts/">Outcome Contracts</a><a href="../discovery/">Discovery</a><a href="../post-fix-verification/">Post-Fix Verification</a><a href="../historical-impact/">Historical Impact</a><a href="../recovery/">Recovery</a><a href="../preflight/">Preflight<i title=Planned></i></a><a href="../agents/">Agents<i title=Planned></i></a><a href="../evidence/">Evidence</a><h4>Build</h4><a href="../integrations/">Integrations</a><a href="../cli/">CLI</a><a href="../sdk/">SDK</a><a href="../mcp/" aria-current=page>MCP</a><h4>Operate</h4><a href="../security/">Security</a><a href="../self-hosting/">Self-hosting</a><a href="../changelog/">Changelog</a></nav>
+<main><div class="band" aria-hidden="true"></div><span class="st s-ok"><i></i>Pre-release build</span>
+<h1>MCP server</h1><p class="lede">A local, read-only MCP server so agents can read outcomes and evidence.</p>
+<article><p><code>solvaran-mcp</code> is a local stdio MCP server. It opens one existing project database read-only, and refuses to create or migrate a project.</p>
+<div class="code"><span class="cl">sh</span><button class="cp" type="button" aria-label="Copy code">Copy</button><pre><code>solvaran-mcp --project /absolute/path/to/project.sqlite</code></pre></div>
+<p>From a checkout, after <code>pnpm build</code>:</p>
+<div class="code"><span class="cl">sh</span><button class="cp" type="button" aria-label="Copy code">Copy</button><pre><code>node dist/mcp-server.js --project /absolute/path/to/project.sqlite</code></pre></div>
+<h2 id="claude-code"><a href="#claude-code">Claude Code</a></h2>
+<div class="code"><span class="cl">sh</span><button class="cp" type="button" aria-label="Copy code">Copy</button><pre><code>claude mcp add --transport stdio solvaran -- node /path/to/dist/mcp-server.js --project /path/to/project.sqlite</code></pre></div>
+<h2 id="editor-configuration"><a href="#editor-configuration">Editor configuration</a></h2>
+<div class="code"><span class="cl">json</span><button class="cp" type="button" aria-label="Copy code">Copy</button><pre><code>{
+  &quot;servers&quot;: {
+    &quot;solvaran&quot;: {
+      &quot;type&quot;: &quot;stdio&quot;,
+      &quot;command&quot;: &quot;node&quot;,
+      &quot;args&quot;: [&quot;/path/to/dist/mcp-server.js&quot;, &quot;--project&quot;, &quot;/path/to/project.sqlite&quot;]
+    }
+  }
+}</code></pre></div>
+<h2 id="tools"><a href="#tools">Tools</a></h2>
+<p>Tools include <code>get_project_summary</code>, <code>list_unresolved_outcomes</code>, <code>get_outcome</code>, <code>get_source_health</code>, <code>get_recovery_preview</code>, <code>get_outcome_timeline</code>, <code>get_readiness</code>, <code>get_incident_summary</code> and <code>get_incident_item_evidence</code>. All tools are read-only. MCP never grants permission to act on your systems.</p></article><nav class="pn" aria-label="Previous and next"><a href="../sdk/"><small>Previous</small><b>SDK</b></a><a class="n" href="../security/"><small>Next</small><b>Security</b></a></nav></main>
+<aside class="toc" aria-label="On this page"><h4>On this page</h4><a href="#claude-code">Claude Code</a><a href="#editor-configuration">Editor configuration</a><a href="#tools">Tools</a></aside></div>
+<footer><span>&copy; 2026 Solvaran · Pre-release documentation</span><span>Time is explicit. Unknown is an answer.</span></footer>
+<script>document.querySelectorAll('.cp').forEach(function(b){b.onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(b.parentNode.querySelector('code').innerText).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400)})}});
+var m=document.querySelector('.menu'),s=document.getElementById('side');m.onclick=function(){var o=s.classList.toggle('open');m.setAttribute('aria-expanded',o)};</script>
+</body></html>

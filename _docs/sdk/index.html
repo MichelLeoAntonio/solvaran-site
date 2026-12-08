@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>SDK · Solvaran Docs</title><meta name="description" content="A typed, read-only TypeScript SDK over a local project."><meta name="theme-color" content="#0B0B0D">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="../docs.css"></head><body>
+<header class="top"><a class="brand" href="../"><svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><path fill="#FF5500" d="M21 3 H60 L52 18 H31 L28 24 H47 L28 61 H4 L12 46 H33 L36 40 H17 Z"/></svg>Solvaran<em>Docs</em></a>
+<div class="tr"><a class="hide" href="https://solvaran.com/">solvaran.com</a><a class="hide" href="https://solvaran.com/contact/">Contact</a><button class="menu" type="button" aria-expanded="false" aria-controls="side">Menu</button></div></header>
+<div class="lay"><nav class="side" id="side" aria-label="Documentation"><h4>Start</h4><a href="../">Overview</a><a href="../quickstart/">Quickstart</a><a href="../installation/">Installation</a><h4>Run Solvaran</h4><a href="../community/">Community</a><a href="../cloud/">Cloud<i title=Planned></i></a><h4>Learn</h4><a href="../concepts/">Concepts</a><h4>Capabilities</h4><a href="../outcome-contracts/">Outcome Contracts</a><a href="../discovery/">Discovery</a><a href="../post-fix-verification/">Post-Fix Verification</a><a href="../historical-impact/">Historical Impact</a><a href="../recovery/">Recovery</a><a href="../preflight/">Preflight<i title=Planned></i></a><a href="../agents/">Agents<i title=Planned></i></a><a href="../evidence/">Evidence</a><h4>Build</h4><a href="../integrations/">Integrations</a><a href="../cli/">CLI</a><a href="../sdk/" aria-current=page>SDK</a><a href="../mcp/">MCP</a><h4>Operate</h4><a href="../security/">Security</a><a href="../self-hosting/">Self-hosting</a><a href="../changelog/">Changelog</a></nav>
+<main><div class="band" aria-hidden="true"></div><span class="st s-ok"><i></i>Pre-release build</span>
+<h1>SDK</h1><p class="lede">A typed, read-only TypeScript SDK over a local project.</p>
+<article><p>The SDK is exported from <code>@solvaran/core</code> and reads an existing local project. It never writes evaluation state.</p>
+<div class="code"><span class="cl">ts</span><button class="cp" type="button" aria-label="Copy code">Copy</button><pre><code>import { openSolvaranProject } from &#x27;@solvaran/core&#x27;;
+
+const { sdk, close } = openSolvaranProject(&#x27;./.solvaran/project.sqlite&#x27;);
+try {
+  const unresolved = sdk.listUnresolved({ limit: 20 });
+  const readiness = sdk.readiness();
+} finally {
+  close();
+}</code></pre></div>
+<p>Responses use the versioned envelope <code>silentleak.sdk/6</code>. Errors are <code>SolvaranError</code> with a stable <code>code</code>.</p>
+<h2 id="methods"><a href="#methods">Methods</a></h2>
+<div class="tw"><table><thead><tr><th>Method</th><th>Returns</th></tr></thead><tbody><tr><td><code>summary()</code></td><td>Project summary</td></tr><tr><td><code>sourceHealth()</code></td><td>Source health</td></tr><tr><td><code>listOutcomes(options)</code> / <code>listUnresolved(options)</code></td><td>Paged findings</td></tr><tr><td><code>getOutcome(outcomeId)</code></td><td>One finding</td></tr><tr><td><code>outcomeTimeline(outcomeId, limit)</code></td><td>State and evidence history</td></tr><tr><td><code>impact(options)</code></td><td>Historical impact</td></tr><tr><td><code>listPreviews(options)</code> / <code>getRecoveryPreview(outcomeId, previewId)</code></td><td>Read-only recovery previews</td></tr><tr><td><code>readiness({ packId })</code></td><td>Readiness report</td></tr><tr><td><code>listRunOutcomes(runId, options)</code> / <code>getRunOutcomeEvidence(runId, outcomeId)</code></td><td>Findings and evidence of one evaluation run</td></tr><tr><td><code>listIncidents()</code> / <code>getIncidentSummary(id)</code> / <code>listIncidentOutcomes(id, options)</code> / <code>getIncidentItemEvidence(id, itemId)</code></td><td>Post-Fix Verification</td></tr></tbody></table></div>
+<p>Source identifiers are pseudonymized per response. Run <code>solvaran db migrate</code> before opening a project created by an older build.</p></article><nav class="pn" aria-label="Previous and next"><a href="../cli/"><small>Previous</small><b>CLI</b></a><a class="n" href="../mcp/"><small>Next</small><b>MCP</b></a></nav></main>
+<aside class="toc" aria-label="On this page"><h4>On this page</h4><a href="#methods">Methods</a></aside></div>
+<footer><span>&copy; 2026 Solvaran · Pre-release documentation</span><span>Time is explicit. Unknown is an answer.</span></footer>
+<script>document.querySelectorAll('.cp').forEach(function(b){b.onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(b.parentNode.querySelector('code').innerText).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400)})}});
+var m=document.querySelector('.menu'),s=document.getElementById('side');m.onclick=function(){var o=s.classList.toggle('open');m.setAttribute('aria-expanded',o)};</script>
+</body></html>
