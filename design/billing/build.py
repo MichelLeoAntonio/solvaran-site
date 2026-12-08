@@ -57,53 +57,186 @@ CTOP = f"""<header class="top"><a class="brand" href="pricing.html">{MARK.format
 FOOT = """<footer class="ft"><span>Solvaran</span><div><a>Privacy</a><a>Terms</a><a>Refund policy</a><a>Security</a></div></footer></body></html>"""
 usd = lambda v: f"${v:,.2f}".replace(".00","") if float(v).is_integer() else f"${v:,.2f}"
 
+TICK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" stroke="#FF8A4C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+PLUS = '<svg class="pm" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="#94948C" stroke-width="1.8" stroke-linecap="round"/></svg>'
+EB = lambda t: f'<span class="ebp"><i></i>{t}</span>'
+BIGFOOT = f"""<footer class="bf"><div class="bfi">
+<div class="bfl"><a class="brand" href="#">{MARK.format(s=26)}Solvaran</a><p>Business outcome infrastructure.<br>Evidence before assertion.</p>
+<div class="bfb"><a class="lt">Read the docs</a><a class="bs sm2">Synthetic demo</a></div></div>
+<div class="bfc"><div><b>Product</b><a>Post-Fix Verification</a><a>Outcome Contracts</a><a>Verified Recovery</a><a>Historical Impact</a><a>Outcome Graph</a><a>Assurance</a></div>
+<div><b>Solutions</b><a>AI credits</a><a>Subscriptions</a><a>Digital fulfilment</a><a>Agent execution</a></div>
+<div><b>Developers</b><a>Documentation</a><a>CLI</a><a>TypeScript SDK</a><a>MCP tools</a><a>Packs</a></div>
+<div><b>Company</b><a>About</a><a>Changelog</a><a style="color:#F5F5F0">Pricing</a><a>Careers</a><a>Contact</a></div>
+<div><b>Legal</b><a>Privacy</a><a>Terms</a><a>Refund policy</a><a>Responsible disclosure</a></div></div>
+</div><div class="bfx"><span>&copy; 2026 Solvaran &nbsp;·&nbsp; Private alpha &nbsp;·&nbsp; All product data on this site is synthetic</span><span>Time is explicit. Unknown is an answer.</span></div></footer></body></html>"""
+
 def pricing():
+    slots = [78, 62, 70, 54, 66, 48]
     cards = ""
-    for p in PLANS:
+    for n, p in enumerate(PLANS, 1):
         f = p.get("featured")
-        cards += f"""<div class="card plan{' feat' if f else ''}">
+        rows = "".join(f'<li>{TICK}<i class="ph" style="width:{w - (n-1)*4}%"></i></li>' for w in slots[: 4 + n - 1])
+        cards += f"""<article class="plan{' feat' if f else ''}">
+<div class="wh"><span class="wn"><i class="sq"></i>{p['name']}</span><span class="lab">Plan 0{n}</span></div>
 <div class="band"></div>
 <div class="pc">
- <div style="display:flex;justify-content:space-between;align-items:center"><h3>{p['name']}</h3></div>
- <div class="price"><span class="amt" data-m="{usd(p['m'])}" data-y="{usd(p['y'])}">{usd(p['m'])}</span><span class="per" data-m="per month" data-y="per year">per month</span></div>
- <div class="eq mono" data-m="or {usd(p['y'])} yearly, 2 months free" data-y="{usd(round(p['y']/12,2))} a month · you save {usd(p['m']*12-p['y'])}">or {usd(p['y'])} yearly, 2 months free</div>
- <a class="{'bp' if f else 'bs'} w100" href="checkout.html?plan={p['id']}" style="margin-top:26px">Choose {p['name']}</a>
- <div class="inc"><div class="lab" style="margin-bottom:14px">What's included</div>
-  <div class="tbd"><i class="ph" style="width:82%"></i><i class="ph" style="width:64%"></i><i class="ph" style="width:74%"></i><i class="ph" style="width:56%"></i></div>
-  <p class="note" style="margin:14px 0 0">Plan contents to be confirmed before launch.</p></div>
-</div></div>"""
+ <div class="price"><span class="amt" data-m="{usd(p['m'])}" data-y="{usd(p['y'])}">{usd(p['m'])}</span><span class="per" data-m="/ month" data-y="/ year">/ month</span></div>
+ <div class="eq" data-m="or {usd(p['y'])} a year, two months free" data-y="{usd(round(p['y']/12,2))} a month, you save {usd(p['m']*12-p['y'])}">or {usd(p['y'])} a year, two months free</div>
+ <a class="{'bp' if f else 'bs'} w100" href="checkout.html?plan={p['id']}" style="margin-top:28px">Choose {p['name']}{' &rarr;' if f else ''}</a>
+ <ul class="fl">{rows}</ul>
+</div></article>"""
+
+    # comparison: groups and rows are placeholders until plan contents are approved
+    groups = [("Group one", 4), ("Group two", 3), ("Group three", 3)]
+    trs = ""
+    for g, k in groups:
+        trs += f'<tr class="gr"><th colspan="4"><span class="lab">{g}</span></th></tr>'
+        for r in range(k):
+            w = [46, 58, 38, 52][r % 4]
+            cells = "".join(f'<td>{TICK if (c >= 2 - (r % 3) // 2 or r == 0) else "<span class=dash>&ndash;</span>"}</td>' for c in range(3))
+            trs += f'<tr><th><i class="ph" style="width:{w}%"></i></th>{cells}</tr>'
+    thead = "".join(f'<th><span class="tn">{p["name"]}</span><span class="tp mono" data-m="{usd(p["m"])} / mo" data-y="{usd(p["y"])} / yr">{usd(p["m"])} / mo</span></th>' for p in PLANS)
+
+    faq = [
+      ("Which currency are prices in?", "All prices are in US dollars. Sales tax or VAT is added at checkout based on where you are, and shown before you pay."),
+      ("Who processes the payment?", "Dodo Payments is our merchant of record. It takes the payment, calculates tax and issues your invoice."),
+      ("How does yearly billing work?", "A yearly plan is billed once a year at ten times the monthly price, so two months are free."),
+      ("Where do I find my invoice?", "After every payment Dodo Payments emails a receipt with a downloadable invoice to the address you used at checkout."),
+      ("Which payment methods can I use?", "Cards and wallets such as Apple Pay and Google Pay. The methods shown at checkout depend on your location and device."),
+    ]
+    faqh = "".join(f'<details{" open" if i == 0 else ""}><summary>{q}{PLUS}</summary><p>{a}</p></details>' for i, (q, a) in enumerate(faq))
+
     html = HEAD("Pricing") + TOP + f"""
 <style>
-.ph-hero{{text-align:center;padding:88px 0 0}}
-.ph-hero h1{{font-size:68px}}
-.plans{{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px;align-items:stretch}}
-.plan .pc{{padding:6px 28px 30px}} .plan h3{{margin:0;font-size:20px;font-weight:600;letter-spacing:-.02em}}
-.plan.feat{{border-color:#3A2A20;box-shadow:inset 0 2px 0 var(--o)}}
-.price{{display:flex;align-items:baseline;gap:10px;margin-top:22px}} .amt{{font-size:44px;font-weight:500;letter-spacing:-.035em}} .per{{color:var(--i3);font-size:14px}}
-.eq{{margin-top:8px;font-size:12px;color:var(--i3);letter-spacing:.02em;min-height:18px}}
-.inc{{margin-top:28px;padding-top:22px;border-top:1px solid var(--l)}} .tbd{{display:grid;gap:12px}}
-.mor{{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:56px;border-top:1px solid var(--l);border-bottom:1px solid var(--l)}}
-.mor div{{padding:22px 24px;border-left:1px solid var(--l);font-size:14px;color:var(--i2);line-height:1.55}} .mor div:first-child{{border-left:0;padding-left:0}}
-.mor b{{display:block;color:var(--ink);font-weight:500;margin-bottom:4px}}
-@media(max-width:1099px){{.ph-hero h1{{font-size:52px}} .plans{{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 28px;margin:44px -28px 0;padding:0 28px;gap:16px}} .plan{{flex:0 0 340px;scroll-snap-align:start}} .mor{{grid-template-columns:1fr}} .mor div{{border-left:0;padding-left:0;border-top:1px solid var(--l)}} .mor div:first-child{{border-top:0}}}}
-@media(max-width:599px){{.ph-hero{{padding-top:56px}} .ph-hero h1{{font-size:38px;white-space:normal}} .sub{{font-size:16px}} .plans{{margin:36px -18px 0;padding:0 18px;scroll-padding:0 18px}} .plan{{flex:0 0 300px}} .amt{{font-size:38px}}}}
+.sec{{padding-top:150px;text-align:center}} .sec h2{{font-size:46px;font-weight:500;letter-spacing:-.03em;line-height:1.08;margin:22px 0 0}}
+.ph-hero{{text-align:center;padding:96px 0 0}} .ph-hero h1{{font-size:76px}}
+.ph-hero .sub{{max-width:520px;margin-left:auto;margin-right:auto}}
+.plans{{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:64px;position:relative;z-index:1;text-align:left}}
+.plan,.win{{background:#121316;border:1px solid #24272C;border-radius:10px;overflow:hidden;position:relative}}
+.wh{{display:flex;justify-content:space-between;align-items:center;height:46px;padding:0 20px;border-bottom:1px solid #1F2226}}
+.wn{{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:500}} .sq{{width:7px;height:7px;border-radius:2px;background:#3A3F46}}
+.plan.feat .sq{{background:var(--o)}} .plan.feat{{border-color:#3B2A1F}}
+.plan .band{{height:56px;background-size:520px 56px}}
+.pc{{padding:4px 26px 28px}}
+.price{{display:flex;align-items:baseline;gap:8px}} .amt{{font-size:52px;font-weight:500;letter-spacing:-.04em;line-height:1}} .per{{color:var(--i3);font-size:15px}}
+.eq{{margin-top:12px;font-size:13.5px;color:var(--i3)}}
+.fl{{list-style:none;margin:28px 0 0;padding:22px 0 0;border-top:1px solid #1F2226;display:grid;gap:15px}} .fl li{{display:flex;align-items:center;gap:12px}} .fl .ph{{height:9px;background:#1F2125}}
+.hz{{height:300px;width:100vw;margin:-58px 0 0 calc(50% - 50vw);background:url(dome@2x.png) center bottom/1440px 300px no-repeat;pointer-events:none;-webkit-mask:linear-gradient(transparent,#000 30%,#000 88%,transparent);mask:linear-gradient(transparent,#000 30%,#000 88%,transparent)}}
+.tbd{{margin-top:18px;font-size:13px;color:var(--i3);text-align:center}}
+/* compare */
+.cmp{{margin-top:56px;text-align:left}} .cmp table{{width:100%;border-collapse:collapse;font-size:14px}}
+.cmp thead th{{position:sticky;top:0;background:#121316;text-align:left;padding:22px 20px 20px;border-bottom:1px solid #24272C;vertical-align:bottom;font-weight:500}}
+.cmp thead th:first-child{{width:34%}} .tn{{display:block;font-size:15px}} .tp{{display:block;font-size:12px;color:var(--i3);margin-top:6px;letter-spacing:.02em}}
+.cmp td,.cmp tbody th{{padding:15px 20px;border-bottom:1px solid #1C1E22;text-align:left;font-weight:400}}
+.cmp tbody th .ph{{height:9px;background:#1F2125}} .cmp tr.gr th{{padding:26px 20px 10px;border-bottom:1px solid #24272C}}
+.cmp tbody tr:last-child td,.cmp tbody tr:last-child th{{border-bottom:0}} .dash{{color:#4A4F57}}
+.cmp tfoot td{{padding:20px;border-top:1px solid #24272C}} .cmp tfoot .bs,.cmp tfoot .bp{{height:38px;font-size:14px;width:100%}}
+.cmpw{{overflow-x:auto}}
+/* billing bento */
+.bento{{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px;text-align:left}}
+.win .frag{{padding:8px 26px 0;min-height:230px;display:flex;align-items:center;justify-content:center}}
+.win .cap{{padding:26px 28px 28px}} .win .cap b{{display:block;font-size:18px;font-weight:500;letter-spacing:-.01em}} .win .cap span{{display:block;color:var(--i3);font-size:14.5px;margin-top:8px;line-height:1.5}}
+.win{{display:flex;flex-direction:column}} .win .frag{{flex:1}} .win .band{{flex:none}}
+.rc{{width:100%;max-width:380px;background:#0E0F11;border:1px solid #24272C;border-radius:8px}}
+.rc .rh{{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid #1F2226;font-size:13px}}
+.rc .rr{{display:flex;justify-content:space-between;padding:11px 18px;font-size:13px;color:var(--i2);border-bottom:1px solid #191B1E}} .rc .rr b{{font-weight:500;color:var(--ink)}}
+.rc .rr.t{{border-bottom:0;color:var(--ink)}} .rc .rr.t b{{font-size:15px}}
+.yr{{width:100%;max-width:400px}} .yr .bar{{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin-top:10px}} .yr .bar i{{height:30px;border-radius:3px;background:#2A2D33}}
+.yr .bar.y i{{background:#C03D00}} .yr .bar.y i:nth-child(n+11){{background:transparent;box-shadow:inset 0 0 0 1px #FF5500}}
+.yr .yl{{display:flex;justify-content:space-between;font-size:12.5px;color:var(--i3);margin-top:20px}} .yr .yl b{{color:var(--ink);font-weight:500}}
+.ml{{width:100%;max-width:400px;background:#0E0F11;border:1px solid #24272C;border-radius:8px}}
+.ml .mr{{display:flex;gap:12px;align-items:center;padding:13px 16px;border-bottom:1px solid #191B1E;font-size:13px}} .ml .mr:last-child{{border-bottom:0}}
+.ml .av{{width:26px;height:26px;border-radius:6px;background:#1C1E22;display:grid;place-items:center;flex:none}}
+.ml .mr div{{flex:1;min-width:0}} .ml .mr div b{{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}} .ml .mr div span{{color:var(--i3);font-size:12px}}
+.ml .mr .d{{font-size:11.5px;color:var(--i3)}} .ml .mr.dim{{opacity:.5}}
+/* faq */
+.faq{{max-width:820px;margin:48px auto 0;text-align:left;border-top:1px solid #1F2226}}
+.faq details{{border-bottom:1px solid #1F2226}} .faq summary{{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;font-size:17px}}
+.faq summary::-webkit-details-marker{{display:none}} .faq details[open] .pm{{transform:rotate(45deg)}} .pm{{transition:transform .2s;flex:none}}
+.faq p{{margin:-6px 0 24px;color:var(--i2);font-size:15.5px;line-height:1.6;max-width:640px}}
+/* closing */
+.close{{text-align:center;padding-top:170px}} .close h2{{font-size:76px;font-weight:500;letter-spacing:-.035em;line-height:1.02;margin:24px 0 0}}
+.close .acts{{display:flex;gap:12px;justify-content:center;margin-top:36px}}
+.close .hz{{margin-top:20px}}
+/* big footer */
+.bf{{max-width:1200px;margin:0 auto 40px;border:1px solid #23262B;border-radius:14px;background:#101113;padding:52px 56px 26px;position:relative}}
+.bf:before{{content:"";position:absolute;left:30%;right:30%;top:-1px;height:1px;background:linear-gradient(90deg,transparent,#FF5500,transparent);opacity:.5}}
+.bfi{{display:flex;justify-content:space-between;gap:40px}} .bfl p{{color:var(--i3);font-size:14.5px;line-height:1.6;margin:18px 0 0}}
+.bfb{{display:flex;gap:10px;margin-top:26px}} .lt{{display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:6px;background:#EDEDE6;color:#0B0B0D;font-size:14px;font-weight:500}} .sm2{{height:38px;font-size:14px;padding:0 16px}}
+.bfc{{display:grid;grid-template-columns:repeat(5,auto);gap:46px}} .bfc div{{display:flex;flex-direction:column;gap:14px;font-size:13.5px;color:var(--i3)}} .bfc b{{color:var(--ink);font-weight:500;font-size:13.5px;margin-bottom:4px}}
+.bfx{{display:flex;justify-content:space-between;gap:20px;border-top:1px solid #1F2226;margin-top:56px;padding-top:22px;font-size:12.5px;color:#7C7C76}}
+@media(max-width:1099px){{
+ .ph-hero h1,.close h2{{font-size:58px}} .sec h2{{font-size:38px}}
+ .plans{{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 28px;margin:48px -28px 0;padding:0 28px 4px;gap:16px}} .plan{{flex:0 0 330px;scroll-snap-align:start}}
+ .hz{{margin-top:-46px;height:240px;background-size:1150px 240px}}
+ .bento{{grid-template-columns:1fr}} .cmp tfoot{{display:none}}
+ .bf{{margin:0 28px 28px;padding:40px 36px 22px}} .bfi{{flex-direction:column}} .bfc{{grid-template-columns:repeat(3,1fr);gap:30px}}
+}}
+@media(max-width:599px){{
+ .ph-hero{{padding-top:60px}} .ph-hero h1,.close h2{{font-size:40px}} .sub{{font-size:16px}} .sec{{padding-top:110px}} .sec h2{{font-size:31px}}
+ .plans{{margin:40px -18px 0;padding:0 18px 4px;scroll-padding:0 18px}} .plan{{flex:0 0 296px}} .amt{{font-size:44px}} .pc{{padding:4px 22px 24px}}
+ .hz{{margin-top:-30px;height:190px;background:url(dome-m@2x.png) center bottom/780px 190px no-repeat}}
+ .cmpw{{margin:0 -18px;padding:0 18px}} .cmp table{{min-width:560px}} .cmp thead th:first-child,.cmp tbody th{{position:sticky;left:0;background:#121316;z-index:1}}
+ .win .frag{{padding:4px 18px 0;min-height:200px}} .cmp tfoot{{display:none}} .win .cap{{padding:22px 20px 24px}}
+ .faq summary{{font-size:16px;padding:20px 0}}
+ .close{{padding-top:120px}} .close .acts{{flex-direction:column;align-items:stretch;max-width:320px;margin-left:auto;margin-right:auto}}
+ .bf{{margin:0 12px 12px;padding:32px 22px 20px}} .bfc{{grid-template-columns:1fr 1fr}} .bfx{{flex-direction:column}}
+}}
 </style>
 <main class="wrap">
-<section class="ph-hero"><span class="ebp"><i></i>PRICING</span>
-<h1 class="h" style="margin-top:22px">Pick a plan.<br><span>Monthly or yearly.</span></h1>
-<p class="sub">Prices in US dollars. Tax is added at checkout based on your location.</p>
-<div style="margin-top:30px"><div class="seg" id="bill"><button aria-pressed="true" data-v="m">Monthly</button><button aria-pressed="false" data-v="y">Yearly <small>2 MONTHS FREE</small></button></div></div>
+<section class="ph-hero">{EB("PRICING")}
+<h1 class="h" style="margin-top:24px">Start where you are.<br><span>Grow when you need to.</span></h1>
+<p class="sub">Three plans, priced in US dollars. Tax is added at checkout based on where you are.</p>
+<div style="margin-top:34px"><div class="seg" id="bill"><button aria-pressed="true" data-v="m">Monthly</button><button aria-pressed="false" data-v="y">Yearly <small>2 MONTHS FREE</small></button></div></div>
+<div class="plans">{cards}</div>
+<div class="hz" aria-hidden="true"></div>
 </section>
-<section class="plans">{cards}</section>
-<section class="mor">
-<div><b>Secure payments by Dodo Payments</b>Dodo Payments is our merchant of record. It handles payment, tax and invoices.</div>
-<div><b>Receipts and invoices</b>Dodo Payments emails a receipt with a downloadable invoice after every payment.</div>
-<div><b>Yearly saves two months</b>A yearly plan costs ten times the monthly price, billed once a year.</div>
+
+<section class="sec">{EB("COMPARE PLANS")}
+<h2>Every plan, side by side.</h2>
+<div class="win cmp"><div class="cmpw"><table>
+<thead><tr><th><span class="lab">Features</span></th>{thead}</tr></thead>
+<tbody>{trs}</tbody>
+<tfoot><tr><td></td>{''.join(f'<td><a class="{"bp" if p.get("featured") else "bs"}" href="checkout.html?plan={p["id"]}">Choose {p["name"]}</a></td>' for p in PLANS)}</tr></tfoot>
+</table></div></div>
+</section>
+
+<section class="sec">{EB("BILLING")}
+<h2>Billing that stays out of the way.</h2>
+<div class="bento">
+ <div class="win"><div class="band"></div><div class="frag"><div class="rc">
+  <div class="rh"><span class="wn"><i class="sq" style="background:var(--o)"></i>Order summary</span><span class="lab">USD</span></div>
+  <div class="rr"><span>Solvaran Pro, monthly</span><b class="mono">$99.00</b></div>
+  <div class="rr"><span>VAT 21%, Netherlands</span><b class="mono">$20.79</b></div>
+  <div class="rr t"><span>Due today</span><b class="mono">$119.79</b></div></div></div>
+  <div class="cap"><b>Tax worked out at checkout</b><span>Dodo Payments is our merchant of record. It calculates sales tax or VAT for where you are, before you pay.</span></div></div>
+ <div class="win"><div class="band"></div><div class="frag"><div class="yr">
+  <div class="lab">Monthly, 12 payments</div><div class="bar">{'<i></i>'*12}</div>
+  <div class="lab" style="margin-top:18px">Yearly, 1 payment</div><div class="bar y">{'<i></i>'*12}</div>
+  <div class="yl"><span>Pro yearly <b class="mono">$990</b></span><span>vs <b class="mono">$1,188</b> monthly</span></div></div></div>
+  <div class="cap"><b>Yearly saves two months</b><span>Pay ten months up front and get twelve.</span></div></div>
+ <div class="win"><div class="band"></div><div class="frag"><div class="ml">
+  <div class="mr"><span class="av">{MARK.format(s=14)}</span><div><b>Your receipt from Solvaran</b><span>Dodo Payments · Invoice attached</span></div><span class="d">Today</span></div>
+  <div class="mr dim"><span class="av">{MARK.format(s=14)}</span><div><b>Your receipt from Solvaran</b><span>Dodo Payments · Invoice attached</span></div><span class="d">8 Nov</span></div>
+  <div class="mr dim"><span class="av">{MARK.format(s=14)}</span><div><b>Your receipt from Solvaran</b><span>Dodo Payments · Invoice attached</span></div><span class="d">8 Oct</span></div></div></div>
+  <div class="cap"><b>A receipt for every payment</b><span>Each payment sends a receipt with a downloadable invoice.</span></div></div>
+</div>
+</section>
+
+<section class="sec">{EB("FAQ")}
+<h2>Common questions.</h2>
+<div class="faq">{faqh}</div>
+</section>
+
+<section class="close">{EB("PRICING")}
+<h2>Know what<br><span style="color:#6E6E68">actually happened.</span></h2>
+<div class="acts"><a class="bp" href="checkout.html?plan=pro">Choose a plan &rarr;</a><a class="bs">Talk to us</a></div>
+<div class="hz" aria-hidden="true"></div>
 </section>
 </main>
 <script>document.querySelectorAll('#bill button').forEach(b=>b.onclick=()=>{{document.querySelectorAll('#bill button').forEach(x=>x.setAttribute('aria-pressed',x===b));const v=b.dataset.v;
-document.querySelectorAll('[data-m]').forEach(e=>e.textContent=e.dataset[v]);document.querySelectorAll('.plan a').forEach(a=>a.href=a.href.replace(/&cycle=.*/,'')+'&cycle='+v)}})</script>
-""" + FOOT
+document.querySelectorAll('[data-m]').forEach(e=>e.textContent=e.dataset[v]);document.querySelectorAll('a[href^="checkout.html?plan"]').forEach(a=>a.href=a.getAttribute('href').replace(/&cycle=.*/,'')+'&cycle='+v)}})</script>
+""" + BIGFOOT
     (OUT/"pricing.html").write_text(html)
 
 def checkout():
