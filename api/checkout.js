@@ -9,16 +9,7 @@ const THEME = { theme: "dark", theme_config: { radius: "6px", dark: {
   button_secondary: "#1A1B1F", button_secondary_hover: "#23262B", button_text_secondary: "#F5F5F0",
   input_focus_border: "#FF8A4C" } } };
 
-module.exports = async (req, res) => {
-  if (req.method !== "POST") return send(res, 405, { error: "Use POST." });
-  let body = req.body;
-  if (typeof body === "string") { try { body = JSON.parse(body); } catch (e) { body = {}; } }
-  const plan = body && body.plan, interval = body && body.interval;
-  if (!PLANS.includes(plan) || !INTERVALS.includes(interval)) return send(res, 400, { error: "Unknown plan or billing interval." });
-  const { key, mode } = config();
-  const products = key ? await resolveProducts() : {};
-  const productId = products[`${plan}_${interval}`];
-  if (!key || !productId) return send(res, 503, { error: "Checkout is not configured yet." });
+async function createSession(plan, interval, productId) {
   const site = "https://solvaran.com";
   const payload = {
     product_cart: [{ product_id: productId, quantity: 1 }],
@@ -28,10 +19,34 @@ module.exports = async (req, res) => {
     customization: THEME,
   };
   let r = await dodo("/checkouts", { method: "POST", body: JSON.stringify(payload) });
+  let themed = true;
   if (!r.ok && r.status === 422) {  // theme rejected: fall back to the plain dark theme
+    themed = false;
     payload.customization = { theme: "dark" };
     r = await dodo("/checkouts", { method: "POST", body: JSON.stringify(payload) });
   }
+  return { r, themed };
+}
+
+module.exports = async (req, res) => {
+  const { key, mode } = config();
+  // Test mode only: GET /api/checkout?probe=1 checks the key, the test products and one session.
+  if (req.method === "GET" && mode === "test" && key && req.query && req.query.probe === "1") {
+    const products = await resolveProducts();
+    const n = Object.keys(products).length;
+    if (!products.pro_monthly) return send(res, 200, { mode, products: n, session: "no product" });
+    const { r, themed } = await createSession("pro", "monthly", products.pro_monthly);
+    return send(res, 200, { mode, products: n, session: r.ok ? "ok" : r.status, themed, error: r.ok ? undefined : JSON.stringify(r.body).slice(0, 300) });
+  }
+  if (req.method !== "POST") return send(res, 405, { error: "Use POST." });
+  let body = req.body;
+  if (typeof body === "string") { try { body = JSON.parse(body); } catch (e) { body = {}; } }
+  const plan = body && body.plan, interval = body && body.interval;
+  if (!PLANS.includes(plan) || !INTERVALS.includes(interval)) return send(res, 400, { error: "Unknown plan or billing interval." });
+  const products = key ? await resolveProducts() : {};
+  const productId = products[`${plan}_${interval}`];
+  if (!key || !productId) return send(res, 503, { error: "Checkout is not configured yet." });
+  const { r } = await createSession(plan, interval, productId);
   if (!r.ok || !r.body.checkout_url) {
     console.error("dodo checkout failed", r.status, JSON.stringify(r.body).slice(0, 500));
     return send(res, 502, { error: "Checkout could not be started. Please try again." });
