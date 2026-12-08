@@ -1,0 +1,13 @@
+{
+  "subject": "Your Solvaran account has been deleted",
+  "preheader": "The account for {{recipient_email}} was deleted on {{deleted_at}}.",
+  "eyebrow": "Account",
+  "blocks": [
+    { "type": "heading", "line1": "Your account", "line2": "has been deleted." },
+    { "type": "para", "text": "As requested, we deleted the Solvaran account for <strong>{{recipient_email}}</strong>. You can no longer sign in with this address." },
+    { "type": "details", "rows": [["Account", "{{recipient_email}}"], ["Deleted", "{{deleted_at}}"], ["Reference", "<span style=\"font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-size:13px\">{{reference}}</span>"]] },
+    { "type": "callout", "title": "Didn&rsquo;t request this?", "text": "Reply to this email or write to hello@solvaran.com and include the reference above." },
+    { "type": "para", "text": "Thank you for trying Solvaran.", "top": 28 }
+  ],
+  "footer_reason": "This is the last email we send about this account. It was sent to {{recipient_email}} to confirm the deletion."
+}

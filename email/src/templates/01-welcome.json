@@ -1,0 +1,18 @@
+{
+  "subject": "Welcome to Solvaran",
+  "preheader": "Your workspace {{workspace_name}} is ready. Here is where to start.",
+  "eyebrow": "Welcome",
+  "hero": "Solvaran",
+  "blocks": [
+    { "type": "heading", "line1": "Welcome to Solvaran,", "line2": "{{first_name}}." },
+    { "type": "para", "text": "Your workspace <strong>{{workspace_name}}</strong> is ready. Solvaran checks that what your software promised actually happened, and shows you exactly what didn&rsquo;t." },
+    { "type": "steps", "items": [
+      ["Connect a source", "Add a read-only source so Solvaran can see what really happened."],
+      ["Write an outcome contract", "Name what starts an obligation, what closes it, and how long it may take."],
+      ["Review the evidence", "Every verdict links back to the observations behind it."]
+    ]},
+    { "type": "button", "label": "Open your workspace", "href": "{{action_url}}" },
+    { "type": "fallback", "href": "{{action_url}}" }
+  ],
+  "footer_reason": "You&rsquo;re receiving this because an account was created for {{recipient_email}}. Questions? Reply to this email or write to hello@solvaran.com."
+}

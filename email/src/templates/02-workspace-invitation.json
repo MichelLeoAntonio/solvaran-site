@@ -1,0 +1,14 @@
+{
+  "subject": "{{inviter_name}} invited you to {{workspace_name}} on Solvaran",
+  "preheader": "Join {{workspace_name}} on Solvaran. This invitation expires {{expires_at}}.",
+  "eyebrow": "Invitation",
+  "blocks": [
+    { "type": "heading", "line1": "Join {{workspace_name}}", "line2": "on Solvaran." },
+    { "type": "para", "text": "<strong>{{inviter_name}}</strong> ({{inviter_email}}) invited you to work with them in the <strong>{{workspace_name}}</strong> workspace." },
+    { "type": "details", "rows": [["Workspace", "{{workspace_name}}"], ["Invited by", "{{inviter_name}}"], ["Role", "{{role}}"], ["Expires", "{{expires_at}}"]] },
+    { "type": "button", "label": "Accept invitation", "href": "{{action_url}}" },
+    { "type": "fallback", "href": "{{action_url}}" },
+    { "type": "small", "text": "If you weren&rsquo;t expecting this invitation, you can ignore this email. Nothing happens until you accept." }
+  ],
+  "footer_reason": "You&rsquo;re receiving this because {{inviter_name}} invited {{recipient_email}} to a Solvaran workspace."
+}
