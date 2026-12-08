@@ -12,7 +12,7 @@ CSS = """
 h1,h2,.lead,.sub,.fine,.cmpnote{text-wrap:balance}
 .sec{padding-top:150px;text-align:center}.sec h2{font-size:46px;font-weight:500;letter-spacing:-.03em;line-height:1.08;margin:22px 0 0}
 .sec .lead{color:var(--i2);font-size:17px;line-height:1.55;max-width:560px;margin:16px auto 0}
-.ph-hero{text-align:center;padding:96px 0 0}.ph-hero h1{font-size:76px;white-space:nowrap}.ph-hero .sub{max-width:560px;margin-left:auto;margin-right:auto}
+.ph-plans{text-align:center;padding-top:24px}.tg{display:flex;flex-direction:column;align-items:center;gap:16px}.tgl{margin:0;color:var(--i3);font-size:14px}.ph-hero .sub{max-width:560px;margin-left:auto;margin-right:auto}
 .win,.plan{background:#121316;border:1px solid #24272C;border-radius:10px;overflow:hidden;position:relative;text-align:left}
 .wh{display:flex;justify-content:space-between;align-items:center;height:46px;padding:0 20px;border-bottom:1px solid #1F2226}
 .wn{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:500}.sq{width:7px;height:7px;border-radius:2px;background:#3A3F46;flex:none}
@@ -101,7 +101,7 @@ tbody.closed tr:not(.gh){display:none}
 .bfc{display:grid;grid-template-columns:repeat(5,auto);gap:46px}.bfc div{display:flex;flex-direction:column;gap:14px;font-size:13.5px;color:var(--i3)}.bfc b{color:var(--ink);font-weight:500;font-size:13.5px;margin-bottom:4px}
 .bfx{display:flex;justify-content:space-between;gap:20px;border-top:1px solid #1F2226;margin-top:56px;padding-top:22px;font-size:12.5px;color:#7C7C76}
 @media(max-width:1099px){
- .ph-hero h1,.close h2{font-size:58px}.sec h2{font-size:38px}
+ .close h2{font-size:58px}.sec h2{font-size:38px}
  .comm .cb,.ent .eb,.intel .ib{grid-template-columns:1fr;gap:28px}.comm .ticks{padding-top:0}
  .plans{grid-template-columns:1fr;max-width:560px;margin-left:auto;margin-right:auto;gap:16px}.tag{min-height:0}
  .hz{margin-top:-46px;height:240px;background-size:1150px 240px}.ent{margin-top:-20px}
@@ -110,7 +110,7 @@ tbody.closed tr:not(.gh){display:none}
  .bf{margin:0 28px 28px;padding:40px 36px 22px}.bfi{flex-direction:column}.bfc{grid-template-columns:repeat(3,1fr);gap:30px}
 }
 @media(max-width:599px){
- .ph-hero{padding-top:64px}.ph-hero h1{font-size:min(36px,8.6vw)}.close h2{font-size:40px}.sub{font-size:16px}.sec{padding-top:110px}.sec h2{font-size:31px}
+ .close h2{font-size:40px}.sub{font-size:16px}.sec{padding-top:110px}.sec h2{font-size:31px}
  .comm .cb,.ent .eb,.intel .ib{padding:4px 20px 24px}.ent .eb{padding-top:24px}.comm h3,.ent h3,.intel h3{font-size:25px}.comm .ticks,.ent .ticks,.chips{grid-template-columns:1fr}.legend{display:grid;grid-template-columns:auto auto;justify-content:center;gap:12px 28px;font-size:13.5px}
  .comm .acts{flex-direction:column}.comm .acts>*{width:100%}.models div{flex-direction:column;gap:2px}.models span{font-size:13px;color:var(--i3)}
  .amt{font-size:46px}.pc{padding:2px 22px 24px}
@@ -149,6 +149,55 @@ def cell(v, tick):
     if v in S:
         return f'<span class="cell">{tick if v in ("self","managed","basic","adv") else ""}{S[v]}</span>'
     return f'<span class="cell mono" style="font-size:13px">{H.escape(v)}</span>'
+
+
+import re as _re
+SITE_HERO_CSS_IDX = (2, 4, 9, 10, 11)
+
+def site_hero(href_start, plans):
+    """The site's own hero (eyebrow, two-line h1, CTAs, product window, dot field), taken from the
+    exported Developers page at each breakpoint and given pricing content. Keeps one design source."""
+    out, css = [], []
+    rows = [("Community", "$0", "$0", "SELF-HOSTED", False)] + [
+        (p["name"], f"{money(p['monthly'])} / month", f"{money(p['yearly'] / 12)} / month", "OUR PICK" if p.get("pick") else "MANAGED", p.get("pick")) for p in plans]
+    for v in "dtm":
+        src = (ROOT / "developers" / f"_{v}.html").read_text()
+        src = _re.sub(r' data-dc-tpl="\d+"', "", src)
+        if v == "d":
+            st = _re.findall(r"<style[^>]*>(.*?)</style>", src, _re.S)
+            uniq = []
+            [uniq.append(x) for x in st if x not in uniq]
+            css = [uniq[i] for i in SITE_HERO_CSS_IDX]
+        a = src.find("<section"); b = src.find("</section>", a) + 10
+        h = src[a:b]
+        def rep(x, y, n=1):
+            nonlocal h
+            assert h.count(x) == n, (v, x, h.count(x)); h = h.replace(x, y)
+        rep('aria-label="Post-Fix Verification"', 'aria-label="Pricing"')
+        rep(">DEVELOPERS<", ">PRICING<")
+        rep("Every answer,<br>", "Self-host for free.<br>")
+        rep("from your own tools.", "Or let us run it.")
+        rep("Query every obligation from the CLI, a typed SDK, or your agent over MCP.", "Community is free on your own infrastructure. Managed Cloud starts at $39 a month.")
+        rep('href="#a"', f'href="{href_start}"'); rep("Run the synthetic demo", "Get started free")
+        rep('href="#b"', 'href="#compare"'); rep("Read the docs", "Compare plans")
+        rep(">Example project<", ">Plans<"); rep(">LOCAL<", ">USD<")
+        for old, new in (("CLI", rows[0][0]), ("SDK", rows[1][0]), ("MCP", rows[2][0]), ("Dashboard", rows[3][0])):
+            rep(f">{old}</span>", f">{new}</span>")
+        vals = list(_re.finditer(r'(<span class="m" style="font-size: [\d.]+px; color: )rgb\([\d, ]+\)(; overflow-wrap: anywhere; text-align: left;">)([^<]*)(</span><span class="m"[^>]*>)([A-Z]+)(</span>)', h))
+        assert len(vals) == 4, (v, len(vals))
+        for m, (name, vm, vy, tag, pick) in reversed(list(zip(vals, rows))):
+            col = "rgb(255, 138, 76)" if pick else "rgb(242, 242, 236)"
+            dm = f' data-m="{vm}" data-y="{vy}"' if vm != vy else ""
+            seg = f'{m.group(1)}{col}{m.group(2)[:-1]}"{dm}>{vm}{m.group(4)}{tag}{m.group(6)}'
+            seg = seg.replace('text-align: left;""', 'text-align: left;"')
+            h = h[:m.start()] + seg + h[m.end():]
+        out.append(f'<div class="hv hv-{v}" data-base="{dict(d=1440, t=834, m=390)[v]}">{h}</div>')
+    style = "<style>" + "\n".join(css) + """
+.hv{display:none;justify-content:center;overflow:hidden}.hv .s{flex:none}
+@media(min-width:1100px){.hv-d{display:flex}}@media(min-width:600px) and (max-width:1099px){.hv-t{display:flex}}@media(max-width:599px){.hv-m{display:flex}}
+</style>"""
+    js = """<script>(function(){function fit(){document.querySelectorAll('.hv').forEach(function(h){var b=+h.dataset.base,s=h.firstElementChild;var z=Math.min(innerWidth/b,b==1440?1:9);s.style.zoom=z})}fit();addEventListener('resize',fit)})();</script>"""
+    return style + "".join(out) + js
 
 def render(g):
     HEAD, TOP, MARK, TICK, PLUS, EB, BIGFOOT, OUT = (g[k] for k in ("HEAD","TOP","MARK","TICK","PLUS","EB","BIGFOOT","OUT"))
@@ -202,12 +251,10 @@ def render(g):
     I = CAT["intelligence"]
     faq = "".join(f'<details{" open" if i == 0 else ""}><summary>{H.escape(x["q"])}{PLUS}</summary><p>{H.escape(x["a"])}</p></details>' for i, x in enumerate(CAT["faq"]))
 
-    body = HEAD("Pricing") + TOP + "<style>" + CSS + "</style>" + f"""
+    body = HEAD("Pricing") + "<style>" + CSS + "</style>" + site_hero(C['cta']['href'], P) + f"""
 <main class="wrap">
-<section class="ph-hero">{EB("PRICING")}
-<h1 class="h" style="margin-top:24px">Start where you are.<br><span>Grow when you need to.</span></h1>
-<p class="sub">Free to self-host. Managed Cloud when you want us to run it. Prices in US dollars, tax added at checkout.</p>
-<div style="margin-top:34px"><div class="seg" id="bill" role="group" aria-label="Billing interval"><button type="button" aria-pressed="true" data-v="m">Monthly</button><button type="button" aria-pressed="false" data-v="y">Yearly <small>2 months free</small></button></div></div>
+<section class="ph-plans">
+<div class="tg"><p class="tgl">Prices in US dollars. Tax is added at checkout.</p><div class="seg" id="bill" role="group" aria-label="Billing interval"><button type="button" aria-pressed="true" data-v="m">Monthly</button><button type="button" aria-pressed="false" data-v="y">Yearly <small>2 months free</small></button></div></div>
 {comm}
 <div class="plans">{cards}</div>
 <p class="fine">Solvaran Cloud is in development and opens at launch. Allowances are provisional and the same on monthly and yearly billing.<br>No unlimited processing and no surprise overage charges.</p>
