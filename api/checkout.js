@@ -1,6 +1,6 @@
 // POST /api/checkout {plan, interval} -> {checkoutUrl, mode}
 // Creates a Dodo Payments checkout session for one of the six Solvaran Cloud products.
-const { PLANS, INTERVALS, config, dodo, send } = require("./_dodo");
+const { PLANS, INTERVALS, config, dodo, send, resolveProducts } = require("./_dodo");
 
 const THEME = { theme: "dark", theme_config: { radius: "6px", dark: {
   bg_primary: "#0D0D0D", bg_secondary: "#141518", border_primary: "#2A2F36", border_secondary: "#23262B",
@@ -15,7 +15,8 @@ module.exports = async (req, res) => {
   if (typeof body === "string") { try { body = JSON.parse(body); } catch (e) { body = {}; } }
   const plan = body && body.plan, interval = body && body.interval;
   if (!PLANS.includes(plan) || !INTERVALS.includes(interval)) return send(res, 400, { error: "Unknown plan or billing interval." });
-  const { key, products, mode } = config();
+  const { key, mode } = config();
+  const products = key ? await resolveProducts() : {};
   const productId = products[`${plan}_${interval}`];
   if (!key || !productId) return send(res, 503, { error: "Checkout is not configured yet." });
   const site = "https://solvaran.com";
