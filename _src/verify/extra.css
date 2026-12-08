@@ -1,0 +1,21 @@
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#0B0B0D;color:#F5F5F0;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+html.svm-lock{overflow:hidden}
+.sv .spec{color:#FF8A4C!important}
+.sv .mn2{font-family:'JetBrains Mono',monospace;letter-spacing:-.01em}
+.sv .cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.sv .cam.on{opacity:1}
+.sv .vf .k{z-index:1}
+.sv .fname{color:#F2F2EC!important;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sv label.bs{user-select:none}
+.sv .linkWin{width:340px}
+.sv .linkWin .wrow.two{grid-template-columns:64px 1fr}
+.sv .linkWin .wrow.two>span:last-child{font-size:11.6px;text-align:left}
+.sv .yact .bs{height:40px;font-size:14px}
+.sv.nw .h1x{white-space:normal}
+.sv .fgrid{grid-template-columns:260px 1fr}
+.sv .fnav{flex-wrap:nowrap}
+.sv.nw .fnav{flex-wrap:wrap;justify-content:flex-start;column-gap:40px;row-gap:32px}
+.sv.nw .fnav>div{min-width:120px}
