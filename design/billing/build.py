@@ -339,7 +339,7 @@ BANG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True); (OUT/"billing.css").write_text(CSS)
-    pricing(); checkout()
+    import pricing_page; pricing_page.render(globals()); checkout()
     state("success.html", "Payment received", "PAYMENT RECEIVED", "You're on Pro.", "Welcome aboard, Maya.",
           "Your subscription is active and your workspace has been upgraded. Dodo Payments has emailed your receipt to maya@halden.example.",
           CHECK, [("Plan", "Solvaran Pro · monthly"), ("Workspace", "Halden Works"), ("Paid today", '<span class="mono">$119.79</span>'), ("Next renewal", "8 January 2027")],

@@ -1,0 +1,1002 @@
+{
+ "schema": "solvaran.commercial-catalog/1",
+ "version": "2026-12-08",
+ "currency": "USD",
+ "status": "Proposed commercial packaging. Prices and allowances are planning values, not live offers. Cloud is not launched; Cloud entitlements are targets. Platform is a future tier and is not shown.",
+ "sources": [
+  "outcome docs/commercial-packaging-and-entitlements.md (2026-12-08)",
+  "founder pricing brief 2026-12-08"
+ ],
+ "intervals": {
+  "monthly": {
+   "label": "Monthly"
+  },
+  "yearly": {
+   "label": "Yearly",
+   "note": "Two months free",
+   "discount": 0.1667,
+   "multiplier": 10
+  }
+ },
+ "links": {
+  "quickstart": "https://docs.solvaran.com/quickstart",
+  "github": null,
+  "contact": "mailto:hello@solvaran.com?subject=Solvaran%20Enterprise",
+  "signup": "/signup?plan={plan}&interval={interval}"
+ },
+ "community": {
+  "id": "community",
+  "name": "Community",
+  "label": "OPEN SOURCE / SELF-HOSTED",
+  "headline": "Full control. Your infrastructure.",
+  "price": 0,
+  "description": "Run Solvaran on your own infrastructure with the deterministic outcome engine, developer tooling and local evidence verification.",
+  "highlights": [
+   "Open-source deterministic engine",
+   "Outcome Contracts",
+   "Local monitoring and verification",
+   "CLI, SDK and MCP",
+   "Local dashboard and evidence",
+   "No mandatory Cloud connection",
+   "No account required",
+   "No artificial local usage caps"
+  ],
+  "cta": {
+   "label": "Get started free",
+   "href": "https://docs.solvaran.com/quickstart"
+  },
+  "cta2": {
+   "label": "View on GitHub",
+   "href": null,
+   "pending": "Repository opens at public release"
+  },
+  "note": "Self-hosted infrastructure costs are yours. License selection is pending."
+ },
+ "plans": [
+  {
+   "id": "founder",
+   "name": "Founder",
+   "tagline": "Business assurance, without the infrastructure overhead.",
+   "monthly": 39,
+   "yearly": 390,
+   "highlights": [
+    "1 managed project",
+    "2 team members",
+    "5,000 monitored obligations/month",
+    "Guided Discovery",
+    "Visual Outcome Contracts",
+    "Managed Business Assurance",
+    "Post-Fix Verification",
+    "30-day evidence history"
+   ]
+  },
+  {
+   "id": "pro",
+   "name": "Pro",
+   "tagline": "Deeper intelligence. Better operational decisions.",
+   "monthly": 99,
+   "yearly": 990,
+   "pick": true,
+   "highlights": [
+    "Everything in Founder",
+    "3 managed projects",
+    "25,000 monitored obligations/month",
+    "Historical Impact Intelligence",
+    "Historical Contract Simulation",
+    "Advanced Incident Investigation",
+    "Deployment Correlation",
+    "90-day evidence history"
+   ]
+  },
+  {
+   "id": "business",
+   "name": "Business",
+   "tagline": "Governed assurance across business-critical systems.",
+   "monthly": 249,
+   "yearly": 2490,
+   "highlights": [
+    "Everything in Pro",
+    "10 managed projects",
+    "100,000 monitored obligations/month",
+    "Advanced Contract Governance",
+    "Centralized Agent Governance",
+    "Multi-Project Management",
+    "Advanced Access Controls",
+    "180-day evidence history"
+   ]
+  }
+ ],
+ "enterprise": {
+  "headline": "Business Outcome Infrastructure, built around your organization.",
+  "price": "Custom pricing",
+  "highlights": [
+   "Private deployment options",
+   "Custom processing capacity",
+   "Custom retention",
+   "Enterprise SSO and identity",
+   "Advanced governance and audit",
+   "Custom integrations",
+   "Approved custom runtime adapters",
+   "Dedicated onboarding",
+   "Contracted support and SLAs"
+  ],
+  "note": "Enterprise capabilities are scoped per agreement and offered only once operationally validated. No certification is claimed.",
+  "cta": {
+   "label": "Contact sales",
+   "href": "mailto:hello@solvaran.com?subject=Solvaran%20Enterprise"
+  }
+ },
+ "states": {
+  "self": "Self-hosted",
+  "managed": "Managed",
+  "inc": "Included",
+  "basic": "Basic",
+  "adv": "Advanced",
+  "planned": "Planned",
+  "no": "Not included",
+  "gated": "Subject to supported integrations and production safety acceptance",
+  "na": "Not applicable",
+  "unl": "No artificial limit",
+  "own": "You manage it"
+ },
+ "categories": [
+  {
+   "id": "core",
+   "name": "Core infrastructure",
+   "features": [
+    {
+     "id": "engine",
+     "name": "Deterministic outcome engine",
+     "tip": "Evaluates recorded business events against Outcome Contracts. Same engine in Community and Cloud.",
+     "community": "self",
+     "founder": "managed",
+     "pro": "managed",
+     "business": "managed"
+    },
+    {
+     "id": "hosting",
+     "name": "Managed Solvaran Cloud",
+     "tip": "Solvaran runs the infrastructure, storage and processing for you.",
+     "community": "no",
+     "founder": "managed",
+     "pro": "managed",
+     "business": "managed"
+    },
+    {
+     "id": "dashboard",
+     "name": "Dashboard",
+     "tip": "Community ships a local, loopback-only read-only dashboard. Cloud adds a managed dashboard.",
+     "community": "self",
+     "founder": "managed",
+     "pro": "managed",
+     "business": "managed"
+    },
+    {
+     "id": "multi_project_dashboard",
+     "name": "Centralized multi-project dashboard",
+     "tip": "One view across all managed projects in a workspace.",
+     "community": "no",
+     "founder": "no",
+     "pro": "no",
+     "business": "inc"
+    },
+    {
+     "id": "storage",
+     "name": "Storage",
+     "tip": "SQLite locally, PostgreSQL for supported capabilities. Managed storage in Cloud.",
+     "community": "self",
+     "founder": "managed",
+     "pro": "managed",
+     "business": "managed"
+    },
+    {
+     "id": "no_mandatory_ai",
+     "name": "No mandatory AI",
+     "tip": "Every plan works without any model inference.",
+     "community": "inc",
+     "founder": "inc",
+     "pro": "inc",
+     "business": "inc"
+    },
+    {
+     "id": "no_cloud_required",
+     "name": "No mandatory Cloud account",
+     "tip": "Community runs fully on your own infrastructure.",
+     "community": "inc",
+     "founder": "na",
+     "pro": "na",
+     "business": "na"
+    },
+    {
+     "id": "secure_auth",
+     "name": "Secure authentication",
+     "tip": "Cloud sign-in through GitHub.",
+     "community": "na",
+     "founder": "inc",
+     "pro": "inc",
+     "business": "inc"
+    }
+   ]
+  },
+  {
+   "id": "discovery",
+   "name": "Discovery & context",
+   "features": [
+    {
+     "id": "readiness",
+     "name": "Connection readiness report",
+     "tip": "Shows per contract which evidence dependencies are satisfied, need mapping, or are unknown.",
+     "community": "self",
+     "founder": "managed",
+     "pro": "managed",
+     "business": "managed"
+    },
+    {
+     "id": "local_discovery",
+     "name": "Local Discovery and Context",
+     "tip": "Discover processes and evidence dependencies from local files you choose.",
+     "community": "planned",
+     "founder": "na",
+     "pro": "na",
+     "business": "na"
+    },
+    {
+     "id": "guided_discovery",
+     "name": "Guided Discovery and System Mapping",
+     "tip": "Step-by-step mapping of sources, identifiers and correlation scope.",
+     "community": "no",
+     "founder": "inc",
+     "pro": "inc",
+     "business": "inc"
+    },
+    {
+     "id": "drift",
+     "name": "Continuous Context Drift Detection",
+     "tip": "Flags when mapped sources, schemas or permissions change.",
+     "community": "no",
+     "founder": "no",
+     "pro": "inc",
+     "business": "inc"
+    }
+   ]
+  },
+  {
+   "id": "contracts",
+   "name": "Outcome Contracts",
+   "features": [
+    {
+     "id": "contracts",
+     "name": "Outcome Contracts",
+     "tip": "Declarative, versioned rules for what must follow a business event, and by when.",
+     "community": "self",
+     "founder": "inc",
+     "pro": "inc",
+     "business": "inc"
+    },
+    {
+     "id": "contract_validation",
+     "name": "Contract validation",
+     "tip": "Schema and semantic validation before a contract is installed.",
+     "community": "self",
+     "founder": "inc",
+     "pro": "inc",
+     "business": "inc"
+    },
+    {
+     "id": "contract_versioning",
+     "name": "Contract versioning",
+     "tip": "Immutable contract releases with retained history.",
+     "community": "self",
+     "founder": "inc",
+     "pro": "inc",
+     "business": "inc"
+    },
+    {
+     "id": "contract_studio",
+     "name": "Visual Contract Studio",
+     "tip": "Build and edit contracts with typed visual fields instead of files.",
+     "community": "no",
+     "founder": "inc",
+     "pro": "inc",
+     "business": "inc"
+    },
+    {
+     "id": "contract_simulation",
+     "name": "Historical Contract Simulation",
+     "tip": "Run a draft contract against past evidence before activating it.",
+     "community": "no",
+     "founder": "no",
+     "pro": "inc",
+     "business": "inc"
+    },
+    {
+     "id": "contract_diff",
+     "name": "Contract Impact Diff",
+     "tip": "See which obligations a contract change would add, change or affect.",
+     "community": "no",
+     "founder": "no",
+     "pro": "inc",
+     "business": "inc"
+    },
+    {
+     "id": "release_governance",
+     "name": "Advanced Contract Release Governance",
+     "tip": "Controlled activation, rollback and release history per environment.",
+     "community": "no",
+     "founder": "no",
+     "pro": "no",
+     "business": "inc"
+    },
+    {
+     "id": "approval_workflows",
+     "name": "Contract approval workflows",
+     "tip": "Required review and approval before a contract release goes live.",
+     "community": "no",
+     "founder": "no",
+     "pro": "no",
+     "business": "inc"
+    }
+   ]
+  },
+  {
+   "id": "assurance",
+   "name": "Continuous Business Assurance",
+   "features": [
+    {
+     "id": "self_assurance",
+     "name": "Self-managed Continuous Business Assurance",
+     "tip": "Run repeated bounded syncs and evaluations on your own infrastructure.",
+     "community": "self",
+     "founder": "na",
+     "pro": "na",
+     "business": "na"
+    },
+    {
+     "id": "scheduled_assurance",
+     "name": "Scheduled Business Assurance",
+     "tip": "Solvaran runs assurance on a schedule for you.",
+     "community": "no",
+     "founder": "managed",
+     "pro": "managed",
+     "business": "managed"
+    },
+    {
+     "id": "source_health",
+     "name": "Source Health Monitoring",
+     "tip": "Shows when a source is stale, incomplete or failing, instead of reporting it as healthy.",
+     "community": "self",
+     "founder": "inc",
+     "pro": "inc",
+     "business": "inc"
+    },
+    {
+     "id": "outcome_monitoring",
+     "name": "Business Outcome Monitoring",
+     "tip": "Track obligations from opening to completion across your sources.",
+     "community": "self",
+     "founder": "inc",
+     "pro": "inc",
+     "business": "inc"
+    },
+    {
+     "id": "incident_dashboard",
+     "name": "Incident Dashboard",
+     "tip": "Open findings and incidents in one place.",
+     "community": "no",
+     "founder": "inc",
+     "pro": "inc",
+     "business": "inc"
+    }
+   ]
+  },
+  {
+   "id": "impact",
+   "name": "Historical Impact Intelligence",
+   "features": [
+    {
+     "id": "impact",
+     "name": "Historical impact analysis",
+     "tip": "Find past obligations that were missed, late or partial, with exposure per currency.",
+     "community": "self",
+     "founder": "basic",
+     "pro": "adv",
+     "business": "adv"
+    },
+    {
+     "id": "investigation",
+     "name": "Advanced Incident Investigation",
+     "tip": "Drill from an incident into affected obligations, evidence and timing.",
+     "community": "no",
+     "founder": "no",
+     "pro": "inc",
+     "business": "inc"
+    },
+    {
+     "id": "deploy_correlation",
+     "name": "Deployment Correlation",
+     "tip": "Line up deployments with changes in outcomes. Correlation, not proof of cause.",
+     "community": "no",
+     "founder": "no",
+     "pro": "inc",
+     "business": "inc"
+    }
+   ]
+  },
+  {
+   "id": "graph",
+   "name": "Cross-System Outcome Graph",
+   "features": [
+    {
+     "id": "graph",
+     "name": "Outcome Graph",
+     "tip": "Bounded evidence graph linking events, obligations and findings across sources.",
+     "community": "self",
+     "founder": "inc",
+     "pro": "inc",
+     "business": "inc"
+    },
+    {
+     "id": "project_graph",
+     "name": "Project Outcome Graph",
+     "tip": "Hosted graph for a managed project.",
+     "community": "no",
+     "founder": "inc",
+     "pro": "inc",
+     "business": "inc"
+    }
+   ]
+  },
+  {
+   "id": "pfv",
+   "name": "Post-Fix Verification",
+   "features": [
+    {
+     "id": "pfv",
+     "name": "Post-Fix Verification",
+     "tip": "After a fix, verify which affected business outcomes actually recovered.",
+     "community": "self",
+     "founder": "inc",
+     "pro": "inc",
+     "business": "inc"
+    },
+    {
+     "id": "before_after",
+     "name": "Before and after verification reports",
+     "tip": "Shareable reports comparing the incident baseline with current evidence.",
+     "community": "no",
+     "founder": "no",
+     "pro": "inc",
+     "business": "inc"
+    },
+    {
+     "id": "coordinated_incidents",
+     "name": "Coordinated incident workflows",
+     "tip": "Assign, track and close incident work as a team.",
+     "community": "no",
+     "founder": "no",
+     "pro": "inc",
+     "business": "inc"
+    },
+    {
+     "id": "org_incidents",
+     "name": "Organization-level incident coordination",
+     "tip": "Coordinate incidents that span several projects.",
+     "community": "no",
+     "founder": "no",
+     "pro": "no",
+     "business": "inc"
+    }
+   ]
+  },
+  {
+   "id": "ledger",
+   "name": "Truth Ledger & evidence",
+   "features": [
+    {
+     "id": "ledger",
+     "name": "Truth Ledger",
+     "tip": "Record of rules, observed evidence, coverage and conclusions, with provenance.",
+     "community": "self",
+     "founder": "managed",
+     "pro": "managed",
+     "business": "managed"
+    },
+    {
+     "id": "timelines",
+     "name": "Extended evidence timelines",
+     "tip": "Longer, richer timelines per obligation and incident.",
+     "community": "no",
+     "founder": "no",
+     "pro": "inc",
+     "business": "inc"
+    },
+    {
+     "id": "export",
+     "name": "Contract and evidence export",
+     "tip": "Export your contracts and evidence at any time.",
+     "community": "self",
+     "founder": "inc",
+     "pro": "inc",
+     "business": "inc"
+    }
+   ]
+  },
+  {
+   "id": "recovery",
+   "name": "Verified Recovery",
+   "features": [
+    {
+     "id": "recovery_preview",
+     "name": "Recovery previews",
+     "tip": "Read-only list of what would need to be restored. Nothing is executed.",
+     "community": "self",
+     "founder": "inc",
+     "pro": "inc",
+     "business": "inc"
+    },
+    {
+     "id": "local_recovery",
+     "name": "Supported local Verified Recovery",
+     "tip": "Authorized recovery through supported handlers you run.",
+     "community": "gated",
+     "founder": "na",
+     "pro": "na",
+     "business": "na"
+    },
+    {
+     "id": "managed_recovery",
+     "name": "Manually approved managed recovery",
+     "tip": "Each recovery action needs explicit human approval.",
+     "community": "no",
+     "founder": "no",
+     "pro": "gated",
+     "business": "gated"
+    },
+    {
+     "id": "policy_recovery",
+     "name": "Policy-approved recovery automation",
+     "tip": "Recovery within policies you approve in advance.",
+     "community": "no",
+     "founder": "no",
+     "pro": "no",
+     "business": "gated"
+    }
+   ]
+  },
+  {
+   "id": "preflight",
+   "name": "Outcome Preflight",
+   "features": [
+    {
+     "id": "local_preflight",
+     "name": "Local Outcome Preflight",
+     "tip": "Check a proposed business action against your contracts before it runs.",
+     "community": "planned",
+     "founder": "na",
+     "pro": "na",
+     "business": "na"
+    },
+    {
+     "id": "hosted_preflight",
+     "name": "Hosted Outcome Preflight",
+     "tip": "Hosted decision endpoint for eligible actions.",
+     "community": "no",
+     "founder": "planned",
+     "pro": "planned",
+     "business": "planned"
+    },
+    {
+     "id": "ci_checks",
+     "name": "CI/CD contract checks",
+     "tip": "Run contract checks in your pipeline before merge or deploy.",
+     "community": "planned",
+     "founder": "no",
+     "pro": "planned",
+     "business": "planned"
+    },
+    {
+     "id": "action_controls",
+     "name": "Policy-based business action controls",
+     "tip": "Allow, block or require review for business actions under policy.",
+     "community": "no",
+     "founder": "no",
+     "pro": "no",
+     "business": "gated"
+    }
+   ]
+  },
+  {
+   "id": "agents",
+   "name": "Agent Outcome Intelligence",
+   "features": [
+    {
+     "id": "local_agents",
+     "name": "Local Agent Outcome Intelligence",
+     "tip": "Verify that agent actions produced the business result they claimed.",
+     "community": "planned",
+     "founder": "na",
+     "pro": "na",
+     "business": "na"
+    },
+    {
+     "id": "agent_governance",
+     "name": "Centralized Agent Governance",
+     "tip": "Workspace-wide policies and review for agent actions.",
+     "community": "no",
+     "founder": "no",
+     "pro": "no",
+     "business": "planned"
+    }
+   ]
+  },
+  {
+   "id": "integrations",
+   "name": "Integrations & developer experience",
+   "features": [
+    {
+     "id": "cli",
+     "name": "CLI",
+     "tip": "The solvaran command line.",
+     "community": "self",
+     "founder": "inc",
+     "pro": "inc",
+     "business": "inc"
+    },
+    {
+     "id": "sdk",
+     "name": "SDK",
+     "tip": "Typed, read-only TypeScript SDK.",
+     "community": "self",
+     "founder": "inc",
+     "pro": "inc",
+     "business": "inc"
+    },
+    {
+     "id": "mcp",
+     "name": "MCP server",
+     "tip": "Local, read-only MCP server for agents.",
+     "community": "self",
+     "founder": "inc",
+     "pro": "inc",
+     "business": "inc"
+    },
+    {
+     "id": "generic_import",
+     "name": "Generic event and export import",
+     "tip": "Import JSON events and supported exports from any system.",
+     "community": "self",
+     "founder": "inc",
+     "pro": "inc",
+     "business": "inc"
+    },
+    {
+     "id": "readonly_sync",
+     "name": "Read-only Stripe and PostgreSQL sync",
+     "tip": "Bounded read-only syncs from supported sources.",
+     "community": "self",
+     "founder": "inc",
+     "pro": "inc",
+     "business": "inc"
+    },
+    {
+     "id": "managed_ci",
+     "name": "Managed CI/CD contract integration",
+     "tip": "Solvaran-managed contract checks in your pipeline.",
+     "community": "no",
+     "founder": "no",
+     "pro": "planned",
+     "business": "planned"
+    },
+    {
+     "id": "integration_mgmt",
+     "name": "Advanced integration management",
+     "tip": "Manage connections, credentials and scopes across projects.",
+     "community": "no",
+     "founder": "no",
+     "pro": "no",
+     "business": "inc"
+    },
+    {
+     "id": "runtime_mgmt",
+     "name": "Centralized runtime management",
+     "tip": "Manage customer-hosted runtimes from one place.",
+     "community": "no",
+     "founder": "no",
+     "pro": "no",
+     "business": "planned"
+    }
+   ]
+  },
+  {
+   "id": "notifications",
+   "name": "Notifications & reporting",
+   "features": [
+    {
+     "id": "email",
+     "name": "Email notifications",
+     "tip": "Batched and deduplicated.",
+     "community": "no",
+     "founder": "inc",
+     "pro": "inc",
+     "business": "inc"
+    },
+    {
+     "id": "webhooks",
+     "name": "Webhook notifications",
+     "tip": "Send findings to your own systems.",
+     "community": "no",
+     "founder": "no",
+     "pro": "inc",
+     "business": "inc"
+    },
+    {
+     "id": "digests",
+     "name": "Email digests",
+     "tip": "Periodic summaries instead of one email per event.",
+     "community": "no",
+     "founder": "no",
+     "pro": "inc",
+     "business": "inc"
+    },
+    {
+     "id": "scheduled_reports",
+     "name": "Scheduled assurance reports",
+     "tip": "Regular reports on assurance status.",
+     "community": "no",
+     "founder": "no",
+     "pro": "inc",
+     "business": "inc"
+    },
+    {
+     "id": "usage_dashboard",
+     "name": "Usage dashboard",
+     "tip": "Usage against your plan allowances, with warnings before a limit.",
+     "community": "no",
+     "founder": "inc",
+     "pro": "inc",
+     "business": "inc"
+    }
+   ]
+  },
+  {
+   "id": "governance",
+   "name": "Collaboration & governance",
+   "features": [
+    {
+     "id": "workspace",
+     "name": "Workspace management",
+     "tip": "Manage your workspace, members and projects.",
+     "community": "no",
+     "founder": "inc",
+     "pro": "inc",
+     "business": "inc"
+    },
+    {
+     "id": "collab",
+     "name": "Advanced team collaboration",
+     "tip": "Comments, ownership and shared views.",
+     "community": "no",
+     "founder": "no",
+     "pro": "inc",
+     "business": "inc"
+    },
+    {
+     "id": "rbac",
+     "name": "Role-based access management",
+     "tip": "Author, reviewer, publisher and operator roles.",
+     "community": "no",
+     "founder": "no",
+     "pro": "no",
+     "business": "inc"
+    },
+    {
+     "id": "sod",
+     "name": "Separation of duties",
+     "tip": "Require different people to author and approve.",
+     "community": "no",
+     "founder": "no",
+     "pro": "no",
+     "business": "inc"
+    },
+    {
+     "id": "env_perms",
+     "name": "Environment-scoped permissions",
+     "tip": "Different permissions per environment.",
+     "community": "no",
+     "founder": "no",
+     "pro": "no",
+     "business": "inc"
+    },
+    {
+     "id": "audit",
+     "name": "Advanced audit history",
+     "tip": "Who changed what, when and why.",
+     "community": "no",
+     "founder": "no",
+     "pro": "no",
+     "business": "inc"
+    },
+    {
+     "id": "usage_mgmt",
+     "name": "Advanced usage management",
+     "tip": "Budgets and allocation across projects.",
+     "community": "no",
+     "founder": "no",
+     "pro": "no",
+     "business": "inc"
+    }
+   ]
+  },
+  {
+   "id": "usage",
+   "name": "Usage & retention",
+   "features": [
+    {
+     "id": "projects",
+     "name": "Managed projects",
+     "tip": "Projects run in Solvaran Cloud.",
+     "community": "unl",
+     "founder": "1",
+     "pro": "3",
+     "business": "10"
+    },
+    {
+     "id": "members",
+     "name": "Team members",
+     "tip": "People in the workspace.",
+     "community": "unl",
+     "founder": "2",
+     "pro": "5",
+     "business": "15"
+    },
+    {
+     "id": "obligations",
+     "name": "New monitored obligations / month",
+     "tip": "A distinct business obligation, first admitted in the month. Retries, duplicates and re-evaluations are not counted.",
+     "community": "unl",
+     "founder": "5,000",
+     "pro": "25,000",
+     "business": "100,000"
+    },
+    {
+     "id": "events",
+     "name": "Ingested source events / month",
+     "tip": "Distinct accepted source events. Transport duplicates are not counted.",
+     "community": "unl",
+     "founder": "25,000",
+     "pro": "125,000",
+     "business": "500,000"
+    },
+    {
+     "id": "decisions",
+     "name": "Hosted preflight decisions / month",
+     "tip": "Distinct hosted decision requests. Idempotent retries are not counted twice.",
+     "community": "unl",
+     "founder": "10,000",
+     "pro": "50,000",
+     "business": "200,000"
+    },
+    {
+     "id": "history",
+     "name": "Hosted evidence history",
+     "tip": "How long hosted evidence is kept. Local history is yours to manage.",
+     "community": "own",
+     "founder": "30 days",
+     "pro": "90 days",
+     "business": "180 days"
+    }
+   ]
+  },
+  {
+   "id": "support",
+   "name": "Support",
+   "features": [
+    {
+     "id": "community_support",
+     "name": "Community support",
+     "tip": "Public channels once the repository is public.",
+     "community": "planned",
+     "founder": "inc",
+     "pro": "inc",
+     "business": "inc"
+    },
+    {
+     "id": "priority",
+     "name": "Priority support",
+     "tip": "Once operationally supported.",
+     "community": "no",
+     "founder": "no",
+     "pro": "no",
+     "business": "planned"
+    }
+   ]
+  }
+ ],
+ "allowancesNote": "Provisional capacity allowances, not validated production promises. Same monthly allowances on monthly and yearly billing. No unlimited managed processing and no surprise overage charges.",
+ "intelligence": {
+  "status": "Planned, optional, off by default",
+  "models": [
+   "TypeSafe Jev 1.14 via OpenRouter",
+   "Claude Opus 5.5 for selective complex advisory work"
+  ],
+  "capabilities": [
+   "Discovery suggestions",
+   "Contract suggestions",
+   "Mapping assistance",
+   "Contract consistency checks",
+   "Risk classification",
+   "Complex incident analysis",
+   "Advanced contract review",
+   "Remediation advice",
+   "AI decision and advisory history"
+  ],
+  "rules": [
+   "Never required",
+   "No included credits promised",
+   "No unlimited AI",
+   "Deterministic engine and evidence stay decisive"
+  ]
+ },
+ "faq": [
+  {
+   "q": "Is Solvaran Community free?",
+   "a": "Yes. Community is free to run on your own infrastructure, and you only pay for that infrastructure. It is not publicly released yet. The open-source license will be announced at release."
+  },
+  {
+   "q": "Do I need an account to self-host?",
+   "a": "No. Community needs no registration, no credit card and no connection to Solvaran Cloud."
+  },
+  {
+   "q": "What is the difference between Community and Cloud?",
+   "a": "Both use the same deterministic engine and give the same answers. With Community you run and operate it yourself. Cloud is Solvaran operating it for you, adding scheduled assurance, hosted history, collaboration, governance and scale."
+  },
+  {
+   "q": "What is a monitored obligation?",
+   "a": "A distinct business promise Solvaran tracks, for example that a purchase leads to a credit grant within 15 minutes. It counts once, in the month it is first admitted."
+  },
+  {
+   "q": "What is a source event?",
+   "a": "A distinct event record accepted from a connected source, such as a successful payment or a granted credit."
+  },
+  {
+   "q": "What is a preflight decision?",
+   "a": "A distinct request asking whether a proposed business action may go ahead under your contracts. Hosted preflight is planned and not yet available."
+  },
+  {
+   "q": "Are retries and duplicate events counted?",
+   "a": "No. Retries, duplicate transport events and repeated evaluations of the same obligation are not counted as new usage."
+  },
+  {
+   "q": "Do I need GitHub?",
+   "a": "Cloud sign-in uses GitHub. Community does not need GitHub, and your code and systems do not need to live on GitHub."
+  },
+  {
+   "q": "Do I need an AI subscription?",
+   "a": "No. Every plan works without any model. Optional Solvaran Intelligence is planned, off by default, and never decides an outcome."
+  },
+  {
+   "q": "Can I connect my existing infrastructure?",
+   "a": "Yes. The current build imports generic JSON events and supported exports, and runs bounded read-only Stripe and PostgreSQL syncs. No specific vendor is required."
+  },
+  {
+   "q": "What happens when I reach a usage limit?",
+   "a": "You see warnings before you reach it, and nothing is charged automatically. At the limit, new managed work pauses safely. Accepted evidence is kept, and any resulting gap is shown rather than hidden."
+  },
+  {
+   "q": "How does annual billing work?",
+   "a": "You pay once a year, ten times the monthly price, so two months are free. You get the same capabilities, and the same monthly allowances that reset each month."
+  },
+  {
+   "q": "Can I upgrade or downgrade?",
+   "a": "Yes. Upgrades apply once payment is confirmed. Downgrades take effect at renewal by default. Any charge or credit is shown before you confirm."
+  },
+  {
+   "q": "Can I export my evidence and contracts?",
+   "a": "Yes, at any time. Community exports locally, and export is included on every Cloud plan."
+  },
+  {
+   "q": "What happens if I cancel?",
+   "a": "Your plan stops renewing and stays active until the end of the period you paid for. Your data is not deleted automatically when you cancel, and you can export it."
+  }
+ ]
+}
