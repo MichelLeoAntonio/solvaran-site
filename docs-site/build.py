@@ -21,11 +21,11 @@ CSS = """
 :root{--bg:#0B0B0D;--s1:#111214;--s2:#141518;--l:#1F2226;--l2:#2A2E34;--ink:#F5F5F0;--i2:#B4B4AC;--i3:#94948C;--o:#FF5500;--o2:#FF8A4C}
 *{box-sizing:border-box}html{scroll-padding-top:84px}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hanken Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-.top{position:sticky;top:0;z-index:10;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:rgba(11,11,13,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--l)}
+.top{position:sticky;top:0;z-index:10;background:rgba(11,11,13,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--l)}.ti{max-width:1400px;margin:0 auto;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 28px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;letter-spacing:-.02em}.brand em{font-style:normal;color:var(--i3);font-weight:500;padding-left:10px;margin-left:2px;border-left:1px solid var(--l2)}
-.tr{display:flex;gap:22px;align-items:center;font-size:14px;color:var(--i2)}.tr a:hover{color:var(--ink)}
+.tr{display:flex;gap:24px;align-items:center;font-size:14px;color:var(--i2)}.tb{display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:6px;background:var(--o);color:#0B0B0D!important;font-weight:600;font-size:14px}.tr a:hover{color:var(--ink)}
 .menu{all:unset;display:none;cursor:pointer;color:var(--i2);font-size:14px}
-.lay{display:grid;grid-template-columns:260px minmax(0,1fr) 220px;max-width:1400px;margin:0 auto}
+.lay{display:grid;grid-template-columns:260px minmax(0,1fr) 220px;max-width:1400px;margin:0 auto;min-height:calc(100vh - 64px)}
 .side{position:sticky;top:64px;height:calc(100vh - 64px);overflow:auto;padding:28px 18px 40px 28px;border-right:1px solid var(--l)}
 .side h4{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--i3);margin:24px 0 8px 10px}.side h4:first-child{margin-top:0}
 .side a{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border-radius:6px;font-size:14px;color:var(--i2)}.side a:hover{color:var(--ink);background:#121316}
@@ -59,10 +59,10 @@ td{padding:11px 14px;border-bottom:1px solid #18191C;color:#D0D0C9;vertical-alig
 .pn small{display:block;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--i3)}.pn b{display:block;font-weight:500;margin-top:6px}
 .toc{position:sticky;top:64px;height:calc(100vh - 64px);overflow:auto;padding:48px 24px 40px 8px}.toc h4{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--i3);margin:0 0 12px}
 .toc a{display:block;font-size:13px;color:var(--i3);padding:5px 0}.toc a:hover{color:var(--ink)}
-footer{border-top:1px solid var(--l);padding:24px 28px;display:flex;justify-content:space-between;gap:16px;font-size:12.5px;color:#7C7C76;max-width:1400px;margin:0 auto}
+footer{border-top:1px solid var(--l)}.fi{max-width:1400px;margin:0 auto;padding:24px 28px;display:flex;justify-content:space-between;gap:16px;font-size:12.5px;color:#7C7C76}
 @media(max-width:1199px){.lay{grid-template-columns:240px minmax(0,1fr)}.toc{display:none}}
 @media(max-width:799px){.lay{grid-template-columns:1fr}.side{display:none;position:fixed;inset:64px 0 0 0;height:auto;background:var(--bg);z-index:9;border:0}.side.open{display:block}.menu{display:inline-block!important}.tr .hide{display:none}
-main{padding:32px 20px 64px}.band{margin:-32px -20px 22px}h1{font-size:34px}.lede{font-size:16px}footer{flex-direction:column}}
+main{padding:32px 20px 64px}.band{margin:-32px -20px 22px}h1{font-size:34px}.lede{font-size:16px}.fi{flex-direction:column}.ti{padding:0 20px}}
 """
 
 def page(meta, prev, nxt, all_meta):
@@ -82,14 +82,14 @@ def page(meta, prev, nxt, all_meta):
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(meta['desc'])}"><meta name="theme-color" content="#0B0B0D">
 <link rel="icon" href="{rel}favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="{rel}docs.css"></head><body>
-<header class="top"><a class="brand" href="{url('index')}">{MARK.format(s=24)}Solvaran<em>Docs</em></a>
-<div class="tr"><a class="hide" href="https://solvaran.com/">solvaran.com</a><a class="hide" href="https://solvaran.com/contact/">Contact</a><button class="menu" type="button" aria-expanded="false" aria-controls="side">Menu</button></div></header>
+<header class="top"><div class="ti"><a class="brand" href="{url('index')}">{MARK.format(s=24)}Solvaran<em>Docs</em></a>
+<div class="tr"><a class="hide" href="https://solvaran.com/">solvaran.com</a><a class="hide" href="https://solvaran.com/contact/">Contact</a><a class="tb hide" href="{url('quickstart')}">Quickstart</a><button class="menu" type="button" aria-expanded="false" aria-controls="side">Menu</button></div></div></header>
 <div class="lay"><nav class="side" id="side" aria-label="Documentation">{side}</nav>
 <main><div class="band" aria-hidden="true"></div><span class="st {sc}"><i></i>{st}</span>
 <h1>{html.escape(meta['title'])}</h1><p class="lede">{html.escape(meta['desc'])}</p>
 <article>{body}</article>{pn}</main>
 <aside class="toc" aria-label="On this page">{tochtml}</aside></div>
-<footer><span>&copy; 2026 Solvaran · Pre-release documentation</span><span>Time is explicit. Unknown is an answer.</span></footer>
+<footer><div class="fi"><span>&copy; 2026 Solvaran · Pre-release documentation</span><span>Time is explicit. Unknown is an answer.</span></div></footer>
 <script>document.querySelectorAll('.cp').forEach(function(b){{b.onclick=function(){{navigator.clipboard&&navigator.clipboard.writeText(b.parentNode.querySelector('code').innerText).then(function(){{b.textContent='Copied';setTimeout(function(){{b.textContent='Copy'}},1400)}})}}}});
 var m=document.querySelector('.menu'),s=document.getElementById('side');m.onclick=function(){{var o=s.classList.toggle('open');m.setAttribute('aria-expanded',o)}};</script>
 </body></html>"""
