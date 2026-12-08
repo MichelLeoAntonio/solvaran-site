@@ -153,6 +153,7 @@ def cell(v, tick):
 
 import re as _re
 SITE_HERO_CSS_IDX = (2, 4, 9, 10, 11)
+MOBILE_LIFT = 90
 
 def site_hero(href_start, plans):
     """The site's own hero (eyebrow, two-line h1, CTAs, product window, dot field), taken from the
@@ -191,13 +192,21 @@ def site_hero(href_start, plans):
             seg = f'{m.group(1)}{col}{m.group(2)[:-1]}"{dm}>{vm}{m.group(4)}{tag}{m.group(6)}'
             seg = seg.replace('text-align: left;""', 'text-align: left;"')
             h = h[:m.start()] + seg + h[m.end():]
+        if v == "m":  # phone: tighter rhythm so the dot field sits above the fold (MOBILE_LIFT px higher)
+            rep("padding-top: 26px", "padding-top: 12px")
+            rep("display: grid; gap: 8px; width: 100%;", "display: grid; grid-template-columns: 1.15fr 1fr; gap: 8px; width: 100%;")
+            rep("padding: 9px 16px", "padding: 7px 16px", 4)
+            rep("margin-top: 22px", "margin-top: 18px", 2)
+            rep("height: 832px", f"height: {832 - MOBILE_LIFT}px")
         out.append(f'<div class="hv hv-{v}" data-base="{dict(d=1440, t=834, m=390)[v]}">{h}</div>')
     style = "<style>" + "\n".join(css) + """
 .hv{display:none;justify-content:center;overflow:hidden}.hv .s{flex:none}
+.hv-m .dz,.hv-m .dzw{animation:none!important}
+.hv-m .bgimg{inset:auto 0 auto 0!important;top:-MLIFTpx!important;height:832px!important}
 @media(min-width:1100px){.hv-d{display:flex}}@media(min-width:600px) and (max-width:1099px){.hv-t{display:flex}}@media(max-width:599px){.hv-m{display:flex}}
 </style>"""
     js = """<script>(function(){function fit(){document.querySelectorAll('.hv').forEach(function(h){var b=+h.dataset.base,s=h.firstElementChild;var z=Math.min(innerWidth/b,b==1440?1:9);s.style.zoom=z})}fit();addEventListener('resize',fit)})();</script>"""
-    return style + "".join(out) + js
+    return style.replace("MLIFT", str(MOBILE_LIFT)) + "".join(out) + js
 
 def render(g):
     HEAD, TOP, MARK, TICK, PLUS, EB, BIGFOOT, OUT = (g[k] for k in ("HEAD","TOP","MARK","TICK","PLUS","EB","BIGFOOT","OUT"))
