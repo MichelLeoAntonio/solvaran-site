@@ -77,7 +77,7 @@ def pricing():
         f = p.get("featured")
         rows = "".join(f'<li>{TICK}<i class="ph" style="width:{w - (n-1)*4}%"></i></li>' for w in slots[: 4 + n - 1])
         cards += f"""<article class="plan{' feat' if f else ''}">
-<div class="wh"><span class="wn"><i class="sq"></i>{p['name']}</span><span class="lab">Plan 0{n}</span></div>
+<div class="wh"><span class="wn"><i class="sq"></i>{p['name']}</span>{'<span class="lab pick">Our pick</span>' if f else f'<span class="lab">Plan 0{n}</span>'}</div>
 <div class="band"></div>
 <div class="pc">
  <div class="price"><span class="amt" data-m="{usd(p['m'])}" data-y="{usd(p['y'])}">{usd(p['m'])}</span><span class="per" data-m="/ month" data-y="/ year">/ month</span></div>
@@ -115,7 +115,7 @@ def pricing():
 .plan,.win{{background:#121316;border:1px solid #24272C;border-radius:10px;overflow:hidden;position:relative}}
 .wh{{display:flex;justify-content:space-between;align-items:center;height:46px;padding:0 20px;border-bottom:1px solid #1F2226}}
 .wn{{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:500}} .sq{{width:7px;height:7px;border-radius:2px;background:#3A3F46}}
-.plan.feat .sq{{background:var(--o)}} .plan.feat{{border-color:#3B2A1F}}
+.plan.feat .sq{{background:var(--o)}} .pick{{color:var(--o2)}} .plan.feat{{border-color:#3B2A1F}}
 .plan .band{{height:56px;background-size:520px 56px}}
 .pc{{padding:4px 26px 28px}}
 .price{{display:flex;align-items:baseline;gap:8px}} .amt{{font-size:52px;font-weight:500;letter-spacing:-.04em;line-height:1}} .per{{color:var(--i3);font-size:15px}}
