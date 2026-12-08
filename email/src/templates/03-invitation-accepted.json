@@ -5,7 +5,7 @@
   "blocks": [
     { "type": "heading", "line1": "{{member_name}} joined", "line2": "{{workspace_name}}." },
     { "type": "para", "text": "Your invitation was accepted. {{member_first_name}} can now sign in to the workspace with the role you chose." },
-    { "type": "details", "rows": [["Member", "{{member_name}}<br><span class=\"sv-muted\" style=\"color:#6E6E68\">{{member_email}}</span>"], ["Role", "{{role}}"], ["Joined", "{{joined_at}}"]] },
+    { "type": "details", "rows": [["Member", "{{member_name}}<br><span class=\"sv-muted\">{{member_email}}</span>"], ["Role", "{{role}}"], ["Joined", "{{joined_at}}"]] },
     { "type": "button", "label": "View members", "href": "{{action_url}}" },
     { "type": "small", "text": "You can change roles or remove members at any time from the workspace settings." }
   ],

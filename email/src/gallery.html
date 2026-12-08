@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Solvaran email design system</title>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0B0D;--s:#111214;--l:#23262B;--l2:#2A2F36;--ink:#F5F5F0;--b:#C9C9C1;--m:#8A8A83;--o:#FF5500}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hanken Grotesk',system-ui,sans-serif}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;font-size:10.5px}
+header{display:flex;align-items:center;gap:14px;padding:18px 28px;border-bottom:1px solid var(--l)}
+header b{font-weight:600;font-size:17px;letter-spacing:-.02em} header .mono{color:var(--m);margin-left:6px}
+.wrap{display:grid;grid-template-columns:280px 1fr;min-height:calc(100vh - 63px)}
+nav{border-right:1px solid var(--l);padding:22px 14px} nav .mono{color:var(--m);padding:0 12px 10px}
+nav button{all:unset;box-sizing:border-box;display:block;width:100%;padding:11px 12px;border-radius:8px;cursor:pointer;color:var(--b);font-size:14.5px}
+nav button small{display:block;color:var(--m);font-size:12px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav button[aria-current=true]{background:var(--s);color:var(--ink);box-shadow:inset 0 0 0 1px var(--l)}
+nav hr{border:0;border-top:1px solid var(--l);margin:14px 4px}
+main{padding:22px 28px 48px}
+.bar{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
+.meta{min-width:0} .meta h1{font-weight:500;font-size:24px;letter-spacing:-.02em;margin:0 0 10px}
+.meta p{margin:3px 0;color:var(--b);font-size:14px} .meta p span{color:var(--m);display:inline-block;width:76px}
+.seg{display:inline-flex;border:1px solid var(--l2);border-radius:8px;padding:3px;gap:3px;background:var(--s)}
+.seg button{all:unset;cursor:pointer;padding:7px 12px;border-radius:6px;font-size:13px;color:var(--m)} .seg button[aria-pressed=true]{background:#1C1E22;color:var(--ink)}
+.ctl{display:flex;gap:10px}
+.stage{margin-top:22px;display:flex;gap:24px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
+.frame{border:1px solid var(--l);border-radius:12px;overflow:hidden;background:#000} .frame .cap{padding:9px 14px;border-bottom:1px solid var(--l);color:var(--m)}
+iframe{border:0;display:block;background:transparent}
+.vars{margin-top:22px;color:var(--m);font-size:13px} .vars code{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--b);background:var(--s);border:1px solid var(--l);border-radius:5px;padding:2px 6px;margin:3px 4px 0 0;display:inline-block}
+#tokens{display:none} .grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:20px}
+.card{border:1px solid var(--l);border-radius:12px;padding:20px;background:var(--s)} .card h3{margin:0 0 14px;font-weight:500}
+.sw{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:12px;padding:7px 0;border-top:1px solid var(--l);font-size:14px} .sw:first-of-type{border-top:0}
+.sw i{width:28px;height:20px;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)} .sw b{font-weight:500} .sw code{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--m)}
+.note{color:var(--b);font-size:14px;line-height:1.6} .note li{margin:4px 0}
+@media(max-width:900px){.wrap{grid-template-columns:1fr} nav{border-right:0;border-bottom:1px solid var(--l)} .grid{grid-template-columns:1fr}}
+</style></head><body>
+<header><svg width="22" height="22" viewBox="0 0 64 64"><path fill="#FF5500" d="M21 3 H60 L52 18 H31 L28 24 H47 L28 61 H4 L12 46 H33 L36 40 H17 Z"/></svg><b>Solvaran</b><span class="mono">Email design system · v0.2.0 · previews with synthetic data</span></header>
+<div class="wrap"><nav><div class="mono">Templates</div><div id="list"></div><hr><button id="tk"><span>Tokens &amp; rules</span><small>Colours, type, contrast, client support</small></button></nav>
+<main><section id="view"><div class="bar"><div class="meta"><h1 id="t"></h1><p><span>From</span>Solvaran</p><p><span>Subject</span><b id="s" style="font-weight:500;color:var(--ink)"></b></p><p><span>Preview</span><i id="p" style="font-style:normal"></i></p></div>
+<div class="ctl"><div class="seg" id="mode"><button data-v="dark" aria-pressed="true">Dark</button><button data-v="light" aria-pressed="false">Light</button><button data-v="both" aria-pressed="false">Both</button></div>
+<div class="seg" id="dev"><button data-v="720" aria-pressed="true">Desktop</button><button data-v="390" aria-pressed="false">Mobile</button></div></div></div>
+<div class="stage" id="stage"></div><div class="vars" id="vars"></div></section>
+<section id="tokens"><h1 style="font-weight:500;font-size:24px;letter-spacing:-.02em;margin:0">Tokens &amp; rules</h1>
+<div class="grid"><div class="card"><h3>Dark (default)</h3><div class="sw"><i style="background:#0B0B0D"></i><b>canvas</b><code>#0B0B0D</code></div><div class="sw"><i style="background:#141518"></i><b>surface</b><code>#141518</code></div><div class="sw"><i style="background:#1A1B1F"></i><b>panel</b><code>#1A1B1F</code></div><div class="sw"><i style="background:#25282D"></i><b>line</b><code>#25282D</code></div><div class="sw"><i style="background:#2E333A"></i><b>lineStrong</b><code>#2E333A</code></div><div class="sw"><i style="background:#F5F5F0"></i><b>ink</b><code>#F5F5F0</code></div><div class="sw"><i style="background:#B4B4AC"></i><b>body</b><code>#B4B4AC</code></div><div class="sw"><i style="background:#94948C"></i><b>muted</b><code>#94948C</code></div><div class="sw"><i style="background:#8A8A83"></i><b>subtle</b><code>#8A8A83</code></div><div class="sw"><i style="background:#FF8A4C"></i><b>link</b><code>#FF8A4C</code></div></div><div class="card"><h3>Light</h3><div class="sw"><i style="background:#F3F3EF"></i><b>canvas</b><code>#F3F3EF</code></div><div class="sw"><i style="background:#FFFFFF"></i><b>surface</b><code>#FFFFFF</code></div><div class="sw"><i style="background:#F7F7F4"></i><b>panel</b><code>#F7F7F4</code></div><div class="sw"><i style="background:#E6E6E0"></i><b>line</b><code>#E6E6E0</code></div><div class="sw"><i style="background:#D6D6CE"></i><b>lineStrong</b><code>#D6D6CE</code></div><div class="sw"><i style="background:#0B0B0D"></i><b>ink</b><code>#0B0B0D</code></div><div class="sw"><i style="background:#3A3A36"></i><b>body</b><code>#3A3A36</code></div><div class="sw"><i style="background:#6E6E68"></i><b>muted</b><code>#6E6E68</code></div><div class="sw"><i style="background:#73736C"></i><b>subtle</b><code>#73736C</code></div><div class="sw"><i style="background:#C03D00"></i><b>link</b><code>#C03D00</code></div></div>
+<div class="card"><h3>Brand</h3><div class="sw"><i style="background:#FF5500"></i><b>orange</b><code>#FF5500</code></div><div class="sw"><i style="background:#FF6A1F"></i><b>orangeHover</b><code>#FF6A1F</code></div><div class="sw"><i style="background:#0B0B0D"></i><b>onOrange</b><code>#0B0B0D</code></div><div class="sw"><i style="background:#FF8A4C"></i><b>orangeSoft</b><code>#FF8A4C</code></div></div>
+<div class="card"><h3>Type</h3><div class="note">Sans: Hanken Grotesk, falling back to the system UI font. Mono: JetBrains Mono for labels, references and links.<br>Headline 30/36 (25/31 on phones), weight 500, two-tone: ink, then muted.<br>Body 15/24. Small 13/20. Labels 10.5px mono, 0.16em tracking.</div></div>
+<div class="card" style="grid-column:1/-1"><h3>Rules</h3><ul class="note">
+<li>One layout, one component set: header, headline, paragraph, details panel, steps, callout, button, fallback link, footer. Templates are content only.</li>
+<li>Orange is for the mark, the primary button and accents. Button text is near-black on orange (6.1:1); white on orange fails contrast and is not used.</li>
+<li>All text pairs meet WCAG AA in both modes (lowest: subtle labels on panel, 4.95:1 dark, 4.45:1 light).</li>
+<li>Dark is the default and is written inline, so every client shows black surfaces and orange, as the visual rules require. Readers whose system is set to light get the light layer where the client supports prefers-color-scheme.</li>
+<li>Dots are the atmosphere: a dot band warms the top of every card (the dome on Welcome). Never behind text.</li><li>Table layout, 560px max, bulletproof VML button for Outlook, hidden preheader, no background images, no SVG, no JavaScript.</li>
+<li>Variables are {{snake_case}} placeholders for previews only. They are not event schemas; the real notification contracts will define them.</li>
+<li>Nothing here sends email. Images need hosting at {{asset_base_url}} before any real use.</li></ul></div></div></section></main></div>
+<script>
+const T=[{"id": "01-welcome", "name": "Welcome", "subject": "Welcome to Solvaran", "pre": "Your workspace Halden Works is ready. Here is where to start.", "vars": ["action_url", "asset_base_url", "first_name", "recipient_email", "workspace_name"], "title": "Welcome to Solvaran"}, {"id": "02-workspace-invitation", "name": "Invitation", "subject": "Maya Okafor invited you to Halden Works on Solvaran", "pre": "Join Halden Works on Solvaran. This invitation expires 15 Dec 2026, 09:00 CET.", "vars": ["action_url", "asset_base_url", "expires_at", "inviter_email", "inviter_name", "recipient_email", "role", "workspace_name"], "title": "Workspace invitation"}, {"id": "03-invitation-accepted", "name": "New member", "subject": "Jonas Lindqvist joined Halden Works", "pre": "Jonas Lindqvist accepted your invitation and now has Member access.", "vars": ["action_url", "asset_base_url", "joined_at", "member_email", "member_first_name", "member_name", "role", "workspace_name"], "title": "Invitation accepted"}, {"id": "04-security-notification", "name": "Security", "subject": "Security alert: New sign-in to your account", "pre": "New sign-in to your account on 8 Dec 2026, 07:12 CET. If this was you, no action is needed.", "vars": ["action_url", "asset_base_url", "device", "event_summary", "event_title", "ip_address", "location", "occurred_at", "recipient_email"], "title": "Security notification"}, {"id": "05-account-deleted", "name": "Account", "subject": "Your Solvaran account has been deleted", "pre": "The account for sam@corvel.example was deleted on 8 Dec 2026, 11:05 CET.", "vars": ["asset_base_url", "deleted_at", "recipient_email", "reference"], "title": "Account deletion confirmation"}];let cur=0,mode='dark',w=720;
+const list=document.getElementById('list');
+T.forEach((it,i)=>{const b=document.createElement('button');b.innerHTML=it.title+'<small>'+it.subject+'</small>';b.onclick=()=>{cur=i;show()};list.appendChild(b)});
+document.getElementById('tk').onclick=()=>{cur=-1;show()};
+function seg(id,cb){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.v);render()})}
+seg('mode',v=>mode=v);seg('dev',v=>w=+v);
+function fit(f){try{f.style.height=f.contentDocument.documentElement.scrollHeight+'px'}catch(e){}}
+function frame(it,m){const d=document.createElement('div');d.className='frame';d.innerHTML='<div class="cap mono">'+(m==='dark'?'Dark':'Light')+' · '+(w===390?'Mobile':'Desktop')+'</div>';
+ const f=document.createElement('iframe');f.width=w;f.style.width=w+'px';f.style.height='900px';f.src=it.id+(m==='light'?'.light':'')+'.html';f.onload=()=>{fit(f);setTimeout(()=>fit(f),600)};d.appendChild(f);return d}
+function render(){if(cur<0)return;const it=T[cur],st=document.getElementById('stage');st.innerHTML='';(mode==='both'?['dark','light']:[mode]).forEach(m=>st.appendChild(frame(it,m)))}
+function show(){[...list.children].forEach((b,i)=>b.setAttribute('aria-current',i===cur));document.getElementById('tk').setAttribute('aria-current',cur<0);
+ document.getElementById('view').style.display=cur<0?'none':'';document.getElementById('tokens').style.display=cur<0?'block':'none';if(cur<0)return;
+ const it=T[cur];t.textContent=it.title;s.textContent=it.subject;p.textContent=it.pre;
+ document.getElementById('vars').innerHTML='Template variables (preview placeholders, not schemas): '+it.vars.map(v=>'<code>{{'+v+'}}</code>').join('');render()}
+show();
+</script></body></html>

@@ -5,7 +5,7 @@
   "blocks": [
     { "type": "heading", "line1": "{{event_title}}", "line2": "Was this you?" },
     { "type": "para", "text": "{{event_summary}}" },
-    { "type": "details", "rows": [["When", "{{occurred_at}}"], ["Device", "{{device}}"], ["Location", "{{location}}"], ["IP address", "<span style=\"font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-size:13px\">{{ip_address}}</span>"]] },
+    { "type": "details", "rows": [["When", "{{occurred_at}}"], ["Device", "{{device}}"], ["Location", "{{location}}"], ["IP address", "<span class=\"sv-mono\">{{ip_address}}</span>"]] },
     { "type": "callout", "title": "Didn&rsquo;t do this?", "text": "Secure your account now, then let us know at hello@solvaran.com so we can help." },
     { "type": "button", "label": "Review account security", "href": "{{action_url}}" },
     { "type": "small", "text": "If this was you, you can safely ignore this email. Location is approximate and based on the IP address." }

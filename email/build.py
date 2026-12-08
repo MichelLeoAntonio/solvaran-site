@@ -13,7 +13,11 @@ No dependencies. Nothing here sends email.
 import json, re, html, pathlib
 ROOT = pathlib.Path(__file__).parent
 T = json.loads((ROOT / "src/tokens.json").read_text())
-L, D, B = T["color"]["light"], T["color"]["dark"], T["color"]["brand"]
+B = T["color"]["brand"]
+# The default scheme is written inline (works in every client); the other is a progressive @media layer.
+DEFAULT = T.get("defaultScheme", "light")
+L, D = (T["color"]["dark"], T["color"]["light"]) if DEFAULT == "dark" else (T["color"]["light"], T["color"]["dark"])
+ALT = "light" if DEFAULT == "dark" else "dark"
 SANS, MONO = T["font"]["sans"], T["font"]["mono"]
 W = T["layout"]["width"]
 
@@ -22,6 +26,12 @@ def a(s):  # attribute-escape a font stack for inline style="..."
 
 # ---------- head: dark mode + responsive (progressive enhancement; inline styles carry the light design) ----------
 def head(title, preheader):
+    OGSC = ""
+    if DEFAULT == "light":
+        OGSC = (f"[data-ogsc] .sv-ink{{{{color:{D['ink']} !important}}}} [data-ogsc] .sv-body{{{{color:{D['body']} !important}}}}\n"
+                f"[data-ogsc] .sv-muted{{{{color:{D['muted']} !important}}}} [data-ogsc] .sv-link{{{{color:{D['link']} !important}}}}\n"
+                f"[data-ogsb] .sv-canvas{{{{background:{D['canvas']} !important}}}} [data-ogsb] .sv-card{{{{background:{D['surface']} !important}}}}\n"
+                f"[data-ogsb] .sv-panel{{{{background:{D['panel']} !important}}}}").replace("{{","{").replace("}}","}")
     return f"""<!DOCTYPE html>
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
 <head>
@@ -52,7 +62,7 @@ a[x-apple-data-detectors]{{color:inherit !important;text-decoration:none !import
   .sv-kv td{{display:block !important;width:auto !important}} .sv-kv .sv-k{{padding-bottom:2px !important}} .sv-kv .sv-v{{border-top:0 !important;padding-top:0 !important}}
   .sv-hide-m{{display:none !important}}
 }}
-@media (prefers-color-scheme:dark){{
+@media (prefers-color-scheme:{ALT}){{
   .sv-canvas{{background:{D['canvas']} !important}}
   .sv-card{{background:{D['surface']} !important;border-color:{D['line']} !important}}
   .sv-panel{{background:{D['panel']} !important;border-color:{D['line']} !important}}
@@ -62,11 +72,8 @@ a[x-apple-data-detectors]{{color:inherit !important;text-decoration:none !import
   .sv-link{{color:{D['link']} !important}}
   .sv-pill{{background:{D['canvas']} !important;border-color:{D['lineStrong']} !important;color:{D['body']} !important}}
 }}
-/* Outlook.com / Outlook apps dark mode */
-[data-ogsc] .sv-ink{{color:{D['ink']} !important}} [data-ogsc] .sv-body{{color:{D['body']} !important}}
-[data-ogsc] .sv-muted{{color:{D['muted']} !important}} [data-ogsc] .sv-link{{color:{D['link']} !important}}
-[data-ogsb] .sv-canvas{{background:{D['canvas']} !important}} [data-ogsb] .sv-card{{background:{D['surface']} !important}}
-[data-ogsb] .sv-panel{{background:{D['panel']} !important}}
+/* Outlook.com / Outlook apps dark mode (only when the inline design is light) */
+{OGSC}
 </style>
 </head>
 """
@@ -152,10 +159,10 @@ def small(text, top=24):
 def signoff(top=28):
     return para("&mdash; The Solvaran team".replace("&mdash; ", ""), top)
 
-def hero(asset, alt):
+def hero(asset, alt, file):
     r = T["radius"]["card"]
     return (f'<tr><td style="padding:0;border-radius:{r}px {r}px 0 0;overflow:hidden;font-size:0;line-height:0">'
-            f'<img src="{asset}/hero-dome@2x.png" width="{W}" alt="{alt}" style="width:100%;max-width:{W}px;height:auto;border-radius:{r}px {r}px 0 0"></td></tr>')
+            f'<img src="{asset}/{file}" width="{W}" alt="{alt}" style="width:100%;max-width:{W}px;height:auto;border-radius:{r}px {r}px 0 0"></td></tr>')
 
 def footer(reason, asset):
     m = T["type"]["meta"]
@@ -164,15 +171,22 @@ def footer(reason, asset):
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td class="sv-line" style="border-top:1px solid {L['line']};font-size:0;line-height:0;height:1px">&nbsp;</td></tr></table></td></tr>
 <tr><td class="sv-pad" style="padding:22px {T['space']['card']}px 40px {T['space']['card']}px">
 <p class="sv-muted" style="margin:0;font-family:{a(SANS)};font-size:{m['size']}px;line-height:{m['line']+2}px;color:{L['muted']}">{reason}</p>
-<p class="sv-subtle" style="margin:14px 0 0;font-family:{a(MONO)};font-size:11px;line-height:17px;letter-spacing:0.08em;color:{L['subtle']};text-transform:uppercase">Solvaran &middot; Business outcome infrastructure</p>
-<p class="sv-muted" style="margin:6px 0 0;font-family:{a(SANS)};font-size:{m['size']}px;line-height:{m['line']}px;color:{L['muted']}">{link('solvaran.com','https://solvaran.com/')} &nbsp;&middot;&nbsp; {link('Privacy','https://solvaran.com/privacy/')} &nbsp;&middot;&nbsp; {link('Security','https://solvaran.com/security/')}</p>
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:18px"><tr><td style="padding-right:8px;vertical-align:middle"><img src="{asset}/mark-orange@2x.png" width="14" height="14" alt="" style="width:14px;height:14px"></td><td class="sv-muted" style="vertical-align:middle;font-family:{a(SANS)};font-size:13px;line-height:16px;font-weight:600;letter-spacing:-0.01em;color:{L['muted']}">Solvaran</td></tr></table>
+<p class="sv-muted" style="margin:10px 0 0;font-family:{a(SANS)};font-size:{m['size']}px;line-height:{m['line']}px;color:{L['muted']}">{link('solvaran.com','https://solvaran.com/')} &nbsp;&middot;&nbsp; {link('Privacy','https://solvaran.com/privacy/')} &nbsp;&middot;&nbsp; {link('Security','https://solvaran.com/security/')}</p>
 </td></tr>"""
+
+def inline_classes(h):
+    # template copy may use these two classes; give them their inline default styles here, not in templates
+    h = h.replace('<span class="sv-muted">', f'<span class="sv-muted" style="color:{L["muted"]}">')
+    h = h.replace('<span class="sv-mono">', f'<span class="sv-mono" style="font-family:{a(MONO)};font-size:13px">')
+    return h
 
 # ---------- layout ----------
 def layout(t):
     asset = "{{asset_base_url}}"
     blocks = []
-    if t.get("hero"): blocks.append(hero(asset, t["hero"]))
+    if t.get("hero"): blocks.append(hero(asset, t["hero"], "hero-dome@2x.png"))
+    else: blocks.append(hero(asset, "", "band-dots@2x.png"))
     blocks.append(header(t["eyebrow"], asset))
     for blk in t["blocks"]:
         k = blk["type"]
@@ -186,6 +200,7 @@ def layout(t):
         elif k == "small": blocks.append(small(blk["text"], blk.get("top", 24)))
         else: raise ValueError(k)
     blocks.append(footer(t["footer_reason"], asset))
+    blocks = [inline_classes(b) for b in blocks]
     r = T["radius"]["card"]
     return (head(t["subject"], t["preheader"]) +
 f"""<body class="sv-canvas" style="margin:0;padding:0;background:{L['canvas']}">
@@ -219,7 +234,7 @@ if __name__ == "__main__":
         prev = fill(out, data)
         (ROOT / "previews" / f"{f.stem}.html").write_text(prev)
         # forced-dark copy for side-by-side previews only (real clients use the media query)
-        (ROOT / "previews" / f"{f.stem}.dark.html").write_text(prev.replace("@media (prefers-color-scheme:dark){", "@media all{", 1))
+        (ROOT / "previews" / f"{f.stem}.{ALT}.html").write_text(prev.replace("@media (prefers-color-scheme:" + ALT + "){", "@media all{", 1))
         (ROOT / "dist" / f"{f.stem}.subject.txt").write_text(fill(t["subject"], data) + "\n")
         names.append(f.stem)
         vars_ = sorted(set(VAR.findall(out)))
