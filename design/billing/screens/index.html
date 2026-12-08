@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Solvaran pricing and checkout design</title>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0B0D;--s:#111214;--l:#23262B;--l2:#2A2F36;--ink:#F5F5F0;--b:#B4B4AC;--m:#8A8A83}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hanken Grotesk',system-ui,sans-serif}
+.mono{font-family:'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;font-size:10.5px;color:var(--m)}
+header{display:flex;align-items:center;gap:12px;padding:18px 28px;border-bottom:1px solid var(--l)}header b{font-weight:600;font-size:17px;letter-spacing:-.02em}
+.bar{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--l)}
+.seg{display:inline-flex;border:1px solid var(--l2);border-radius:8px;padding:3px;gap:3px;background:var(--s);flex-wrap:wrap}
+.seg button{all:unset;cursor:pointer;padding:7px 12px;border-radius:6px;font-size:13px;color:var(--m)}.seg button[aria-pressed=true]{background:#1C1E22;color:var(--ink)}
+.stage{display:flex;justify-content:center;padding:28px}
+.fr{border:1px solid var(--l);border-radius:10px;overflow:hidden;max-width:100%}
+.fr .cap{padding:9px 14px;border-bottom:1px solid var(--l)}
+iframe{border:0;display:block;background:#0B0B0D}
+.notes{max-width:900px;margin:0 auto 60px;padding:0 28px;color:var(--b);font-size:14px;line-height:1.65}.notes li{margin:5px 0}
+</style></head><body>
+<header><svg width="22" height="22" viewBox="0 0 64 64"><path fill="#FF5500" d="M21 3 H60 L52 18 H31 L28 24 H47 L28 61 H4 L12 46 H33 L36 40 H17 Z"/></svg><b>Solvaran</b><span class="mono">Pricing and checkout · design only · synthetic data</span></header>
+<div class="bar"><div class="seg" id="scr"><button data-v="pricing" aria-pressed="true">Pricing</button><button data-v="checkout" aria-pressed="false">Inline checkout</button><button data-v="processing" aria-pressed="false">Processing</button><button data-v="success" aria-pressed="false">Success</button><button data-v="failed" aria-pressed="false">Failed</button></div>
+<div class="seg" id="w"><button data-v="1440" aria-pressed="true">Desktop</button><button data-v="834" aria-pressed="false">Tablet</button><button data-v="390" aria-pressed="false">Phone</button></div></div>
+<div class="stage"><div class="fr"><div class="cap mono" id="cap"></div><iframe id="f"></iframe></div></div>
+<ul class="notes">
+<li>Prices from the founder brief: Founder $39 / $390, Pro $99 / $990, Business $249 / $2,490. Yearly is ten times monthly (2 months free). Plan contents are placeholders until they are defined.</li>
+<li>The checkout frame is a placeholder for Dodo Payments' inline checkout. Dodo renders the email, country, postal code, payment methods and its required footer. Solvaran shows the order summary, tax breakdown and recurring terms next to it, as Dodo requires.</li>
+<li>Tax (21% VAT, NL), dates, names and references are synthetic. After payment, access is confirmed from Dodo's webhook, so Processing covers the time until it arrives.</li>
+<li>Emails: Dodo sends receipts, invoices, renewal reminders, cancellations and refunds. Solvaran adds only Plan active and Renewal failed, in the email design system.</li>
+</ul>
+<script>let s='pricing',w=1440;const f=document.getElementById('f');
+function fit(){try{f.style.height=f.contentDocument.documentElement.scrollHeight+'px'}catch(e){}}
+function r(){const sc=Math.min(1,(innerWidth-58)/w);f.style.width=w+'px';f.style.transform='scale('+sc+')';f.style.transformOrigin='0 0';f.parentElement.style.width=(w*sc+2)+'px';
+f.src=s+'.html';document.getElementById('cap').textContent=s+' · '+w+'px';f.onload=()=>{fit();setTimeout(()=>{fit();const h=parseFloat(f.style.height)||900;f.parentElement.style.height=(h*sc+38)+'px'},700)}}
+function seg(id,cb){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.v);r()})}
+seg('scr',v=>s=v);seg('w',v=>w=+v);addEventListener('resize',r);r();</script></body></html>

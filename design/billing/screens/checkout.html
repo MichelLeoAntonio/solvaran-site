@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Checkout · Solvaran</title><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="billing.css"></head><body><header class="top"><a class="brand" href="pricing.html"><svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><path fill="#FF5500" d="M21 3 H60 L52 18 H31 L28 24 H47 L28 61 H4 L12 46 H33 L36 40 H17 Z"/></svg>Solvaran</a>
+<div class="hr"><span class="lab" style="letter-spacing:.14em">Secure checkout</span></div></header>
+<style>
+.co{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding-top:40px;align-items:start}
+.sum h1{font-size:40px}
+.plan-line{display:flex;justify-content:space-between;align-items:center;margin-top:28px;padding:18px 20px;border:1px solid var(--l);border-radius:8px;background:var(--s2)}
+.plan-line .nm{font-weight:600;font-size:17px}.plan-line .ds{color:var(--i3);font-size:13.5px;margin-top:3px}
+.cyc{margin-top:16px}
+.terms{margin-top:22px;padding:14px 16px;border-left:2px solid var(--o);background:#121316;border-radius:0 6px 6px 0;font-size:14px;color:var(--i2);line-height:1.55}
+.frame{border:1px solid var(--l);border-radius:8px;background:#0d0d0d;overflow:hidden}
+.fhd{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px dashed #2E333A}
+.fbd{padding:22px 22px 8px}
+.fld{margin-bottom:16px}.fld .ph{height:42px;border-radius:6px;background:#141518;border:1px solid #25282D;margin-top:8px}
+.pm{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 18px}.pm span{height:44px;border:1px solid #25282D;border-radius:6px;background:#141518;display:flex;align-items:center;padding:0 12px;font-size:13px;color:#94948C}
+.ffoot{padding:14px 22px;border-top:1px solid #1E2024;font-size:11.5px;color:#6E6E68;display:flex;justify-content:space-between}
+@media(max-width:1099px){.co{grid-template-columns:1fr;gap:36px;max-width:640px;margin:0 auto}}
+@media(max-width:599px){.sum h1{font-size:30px}.co{padding-top:24px}.fhd .lab+.lab{display:none}.ffoot{flex-direction:column;gap:4px}}
+</style>
+<main class="wrap"><div class="co">
+<section class="sum">
+<a class="lab" href="pricing.html" style="display:inline-flex;gap:8px">&larr; All plans</a>
+<h1 class="h" style="margin-top:18px">Subscribe to Pro.<br><span>Billed monthly.</span></h1>
+<div class="plan-line"><div><div class="nm">Solvaran Pro</div><div class="ds">Monthly subscription · Halden Works</div></div><div class="mono" style="font-size:15px">$99.00</div></div>
+<div class="cyc"><div class="seg"><button aria-pressed="true">Monthly</button><button aria-pressed="false">Yearly <small>SAVE $198</small></button></div></div>
+<div style="margin-top:26px">
+<div class="row"><span>Subtotal</span><b class="mono">$99.00</b></div>
+<div class="row"><span>Tax <span class="lab" style="margin-left:6px;letter-spacing:.1em">VAT 21% · NL</span></span><b class="mono">$20.79</b></div>
+<div class="row tot"><span>Due today</span><b class="mono">$119.79</b></div>
+</div>
+<div class="terms">Renews every month at <b style="color:#F5F5F0;font-weight:500">$119.79</b> including tax, starting 8 January 2027, until you cancel.</div>
+<p class="note" style="margin-top:20px">Tax is calculated by Dodo Payments from your country and postal code and updates as you type. Dodo Payments is the merchant of record for this purchase. <a>Refund policy</a></p>
+</section>
+<section>
+<div class="frame">
+<div class="fhd"><span class="lab">Dodo Payments inline checkout</span><span class="lab" style="color:#6E6E68">Placeholder</span></div>
+<div class="fbd">
+<div class="fld"><span class="lab">Email</span><i class="ph"></i></div>
+<div style="display:grid;grid-template-columns:1.4fr 1fr;gap:12px"><div class="fld"><span class="lab">Country</span><i class="ph"></i></div><div class="fld"><span class="lab">Postal code</span><i class="ph"></i></div></div>
+<span class="lab">Payment method</span>
+<div class="pm"><span>Card</span><span>PayPal</span><span>Apple Pay</span><span>Google Pay</span></div>
+<div class="fld"><span class="lab">Card details</span><i class="ph"></i></div>
+<button class="bp w100" style="margin:6px 0 16px">Subscribe · $119.79</button>
+</div>
+<div class="ffoot"><span>Dodo Payments footer: terms and privacy</span><span>Required, always shown</span></div>
+</div>
+<p class="note" style="margin-top:14px">This area is rendered by Dodo Payments inside the page. Fields and payment methods are Dodo's own and depend on the buyer's country. Shown here only as a layout guide.</p>
+</section>
+</div></main><footer class="ft"><span>Solvaran</span><div><a>Privacy</a><a>Terms</a><a>Refund policy</a><a>Security</a></div></footer></body></html>

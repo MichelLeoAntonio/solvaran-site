@@ -1,0 +1,14 @@
+{
+  "subject": "Action needed: your {{plan_name}} renewal didn't go through",
+  "preheader": "We couldn't renew {{plan_name}} for {{workspace_name}}. Update your payment method to keep your plan.",
+  "eyebrow": "Payment issue",
+  "blocks": [
+    { "type": "heading", "line1": "Renewal didn’t go through.", "line2": "Update your payment method." },
+    { "type": "para", "text": "We tried to renew <strong>{{plan_name}}</strong> for <strong>{{workspace_name}}</strong>, but the payment was declined." },
+    { "type": "details", "rows": [["Plan", "{{plan_name}} &middot; {{billing_cycle}}"], ["Amount", "<span class=\"sv-mono\">{{amount}}</span>"], ["Attempted", "{{attempted_at}}"], ["Reason", "{{decline_reason}}"]] },
+    { "type": "callout", "title": "What to do", "text": "Update your payment method or try another card. Your plan renews as soon as a payment succeeds." },
+    { "type": "button", "label": "Update payment method", "href": "{{action_url}}" },
+    { "type": "small", "text": "Already updated it? You can ignore this email. Questions? Write to hello@solvaran.com." }
+  ],
+  "footer_reason": "You&rsquo;re receiving this because {{recipient_email}} manages billing for {{workspace_name}}."
+}

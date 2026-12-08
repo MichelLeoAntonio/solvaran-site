@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Pricing · Solvaran</title><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="billing.css"></head><body><header class="top"><a class="brand" href="#"><svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><path fill="#FF5500" d="M21 3 H60 L52 18 H31 L28 24 H47 L28 61 H4 L12 46 H33 L36 40 H17 Z"/></svg>Solvaran</a>
+<nav class="nl"><a>Product</a><a>Solutions</a><a>Developers</a><a>Resources</a><a>Cloud</a><a style="color:#F5F5F0">Pricing</a></nav>
+<div class="hr"><a class="si">Sign in</a><a class="bp sm" href="pricing.html">Get started</a></div></header>
+<style>
+.ph-hero{text-align:center;padding:88px 0 0}
+.ph-hero h1{font-size:68px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px;align-items:stretch}
+.plan .pc{padding:6px 28px 30px} .plan h3{margin:0;font-size:20px;font-weight:600;letter-spacing:-.02em}
+.plan.feat{border-color:#3A2A20;box-shadow:inset 0 2px 0 var(--o)}
+.price{display:flex;align-items:baseline;gap:10px;margin-top:22px} .amt{font-size:44px;font-weight:500;letter-spacing:-.035em} .per{color:var(--i3);font-size:14px}
+.eq{margin-top:8px;font-size:12px;color:var(--i3);letter-spacing:.02em;min-height:18px}
+.inc{margin-top:28px;padding-top:22px;border-top:1px solid var(--l)} .tbd{display:grid;gap:12px}
+.mor{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:56px;border-top:1px solid var(--l);border-bottom:1px solid var(--l)}
+.mor div{padding:22px 24px;border-left:1px solid var(--l);font-size:14px;color:var(--i2);line-height:1.55} .mor div:first-child{border-left:0;padding-left:0}
+.mor b{display:block;color:var(--ink);font-weight:500;margin-bottom:4px}
+@media(max-width:1099px){.ph-hero h1{font-size:52px} .plans{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 28px;margin:44px -28px 0;padding:0 28px;gap:16px} .plan{flex:0 0 340px;scroll-snap-align:start} .mor{grid-template-columns:1fr} .mor div{border-left:0;padding-left:0;border-top:1px solid var(--l)} .mor div:first-child{border-top:0}}
+@media(max-width:599px){.ph-hero{padding-top:56px} .ph-hero h1{font-size:38px;white-space:normal} .sub{font-size:16px} .plans{margin:36px -18px 0;padding:0 18px;scroll-padding:0 18px} .plan{flex:0 0 300px} .amt{font-size:38px}}
+</style>
+<main class="wrap">
+<section class="ph-hero"><span class="ebp"><i></i>PRICING</span>
+<h1 class="h" style="margin-top:22px">Pick a plan.<br><span>Monthly or yearly.</span></h1>
+<p class="sub">Prices in US dollars. Tax is added at checkout based on your location.</p>
+<div style="margin-top:30px"><div class="seg" id="bill"><button aria-pressed="true" data-v="m">Monthly</button><button aria-pressed="false" data-v="y">Yearly <small>2 MONTHS FREE</small></button></div></div>
+</section>
+<section class="plans"><div class="card plan">
+<div class="band"></div>
+<div class="pc">
+ <div style="display:flex;justify-content:space-between;align-items:center"><h3>Founder</h3></div>
+ <div class="price"><span class="amt" data-m="$39" data-y="$390">$39</span><span class="per" data-m="per month" data-y="per year">per month</span></div>
+ <div class="eq mono" data-m="or $390 yearly, 2 months free" data-y="$32.50 a month · you save $78">or $390 yearly, 2 months free</div>
+ <a class="bs w100" href="checkout.html?plan=founder" style="margin-top:26px">Choose Founder</a>
+ <div class="inc"><div class="lab" style="margin-bottom:14px">What's included</div>
+  <div class="tbd"><i class="ph" style="width:82%"></i><i class="ph" style="width:64%"></i><i class="ph" style="width:74%"></i><i class="ph" style="width:56%"></i></div>
+  <p class="note" style="margin:14px 0 0">Plan contents to be confirmed before launch.</p></div>
+</div></div><div class="card plan feat">
+<div class="band"></div>
+<div class="pc">
+ <div style="display:flex;justify-content:space-between;align-items:center"><h3>Pro</h3></div>
+ <div class="price"><span class="amt" data-m="$99" data-y="$990">$99</span><span class="per" data-m="per month" data-y="per year">per month</span></div>
+ <div class="eq mono" data-m="or $990 yearly, 2 months free" data-y="$82.50 a month · you save $198">or $990 yearly, 2 months free</div>
+ <a class="bp w100" href="checkout.html?plan=pro" style="margin-top:26px">Choose Pro</a>
+ <div class="inc"><div class="lab" style="margin-bottom:14px">What's included</div>
+  <div class="tbd"><i class="ph" style="width:82%"></i><i class="ph" style="width:64%"></i><i class="ph" style="width:74%"></i><i class="ph" style="width:56%"></i></div>
+  <p class="note" style="margin:14px 0 0">Plan contents to be confirmed before launch.</p></div>
+</div></div><div class="card plan">
+<div class="band"></div>
+<div class="pc">
+ <div style="display:flex;justify-content:space-between;align-items:center"><h3>Business</h3></div>
+ <div class="price"><span class="amt" data-m="$249" data-y="$2,490">$249</span><span class="per" data-m="per month" data-y="per year">per month</span></div>
+ <div class="eq mono" data-m="or $2,490 yearly, 2 months free" data-y="$207.50 a month · you save $498">or $2,490 yearly, 2 months free</div>
+ <a class="bs w100" href="checkout.html?plan=business" style="margin-top:26px">Choose Business</a>
+ <div class="inc"><div class="lab" style="margin-bottom:14px">What's included</div>
+  <div class="tbd"><i class="ph" style="width:82%"></i><i class="ph" style="width:64%"></i><i class="ph" style="width:74%"></i><i class="ph" style="width:56%"></i></div>
+  <p class="note" style="margin:14px 0 0">Plan contents to be confirmed before launch.</p></div>
+</div></div></section>
+<section class="mor">
+<div><b>Secure payments by Dodo Payments</b>Dodo Payments is our merchant of record. It handles payment, tax and invoices.</div>
+<div><b>Receipts and invoices</b>Dodo Payments emails a receipt with a downloadable invoice after every payment.</div>
+<div><b>Yearly saves two months</b>A yearly plan costs ten times the monthly price, billed once a year.</div>
+</section>
+</main>
+<script>document.querySelectorAll('#bill button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#bill button').forEach(x=>x.setAttribute('aria-pressed',x===b));const v=b.dataset.v;
+document.querySelectorAll('[data-m]').forEach(e=>e.textContent=e.dataset[v]);document.querySelectorAll('.plan a').forEach(a=>a.href=a.href.replace(/&cycle=.*/,'')+'&cycle='+v)})</script>
+<footer class="ft"><span>Solvaran</span><div><a>Privacy</a><a>Terms</a><a>Refund policy</a><a>Security</a></div></footer></body></html>

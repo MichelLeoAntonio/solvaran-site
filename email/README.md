@@ -1,6 +1,6 @@
 # Solvaran email design system
 
-Version 0.2.0. One layout, one component set and one token file for every Solvaran email.
+Version 0.3.0. One layout, one component set and one token file for every Solvaran email.
 This folder only designs and previews emails. It does not send anything, and it is not wired to any product events.
 
 ## Layout
@@ -25,7 +25,14 @@ Build: `python3 build.py`
 4. `04-security-notification` - Security notification (generic: title, summary, details; preview shows a new sign-in)
 5. `05-account-deleted` - Account deletion confirmation
 
-Out of scope for now: incident, recovery, evidence, agent governance and billing templates. They follow once those product interfaces and notification contracts exist.
+Billing (added in 0.3.0, after the pricing and checkout design):
+
+6. `06-plan-active` - Plan active (Dodo Payments sends no customer email when a subscription starts)
+7. `07-renewal-failed` - Renewal failed (use with Dodo's Payment Failed and Subscription Renewal Failed emails off, their default)
+
+Dodo Payments, as merchant of record, already sends: Payment Succeeded (receipt with invoice), Subscription Plan Changed, Refund Successful, Upcoming Renewal Reminder, Subscription Cancelled, Subscription Set to Cancel, Paused and Resumed. Solvaran does not duplicate these.
+
+Out of scope for now: incident, recovery, evidence and agent governance templates. They follow once those product interfaces and notification contracts exist.
 
 ## Components
 

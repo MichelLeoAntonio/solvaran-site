@@ -1,0 +1,1 @@
+{ "asset_base_url": "assets", "plan_name": "Pro", "billing_cycle": "monthly", "workspace_name": "Halden Works", "amount": "$119.79", "attempted_at": "8 Jan 2027, 09:00 CET", "decline_reason": "Card expired", "recipient_email": "maya@halden.example", "action_url": "https://app.solvaran.example/w/halden-works/billing" }
